@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:openmrs:openmrs:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "OpenMRS"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "/openmrs/"})
     fofa-query: body="OpenMRS"
     max-request: 1
     product: openmrs

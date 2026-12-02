@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:mealie:mealie:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Mealie"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Mealie$"})
     fofa-query: title="Mealie"
     product: mealie
     shodan-query: http.title:"Mealie"

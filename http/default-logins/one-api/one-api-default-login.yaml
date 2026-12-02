@@ -14,7 +14,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "One API"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^One API$"})
     fofa-query: title="One API"
     product: one-api
     shodan-query: http.title:"One API"

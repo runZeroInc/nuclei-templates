@@ -13,7 +13,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "Nuxeo Platform"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `alt="Nuxeo"`})
     fofa-query: body="Nuxeo Platform" || title="Nuxeo Platform"
     max-request: 2
     product: nuxeo

@@ -16,7 +16,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:calibre-web_project:calibre-web:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Calibre-Web"})
+    runzero-match: service["product"] contains "Calibre-Web Project:Calibre-Web"
     fofa-query: title="Calibre-Web"
     product: calibre-web
     shodan-query: http.title:"Calibre-Web"

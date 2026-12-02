@@ -13,7 +13,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "no auth info input"})
+    runzero-match: any(each(service["http.titles"]), {# matches "^TDengine"})
     fofa-query: body="no auth info input" || title="TDengine"
     max-request: 2
     product: tdengine

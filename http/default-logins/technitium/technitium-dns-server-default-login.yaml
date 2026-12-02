@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:technitium:dnsserver:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Technitium DNS Server"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Technitium DNS Server$"})
     fofa-query: title="Technitium DNS Server"
     product: dnsserver
     shodan-query: http.title:"Technitium DNS Server"

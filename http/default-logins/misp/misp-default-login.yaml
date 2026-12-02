@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:misp:misp:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Users - MISP"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Users - MISP$"})
     fofa-query: title="Users - MISP"
     product: misp
     shodan-query: http.title:"Users - MISP"

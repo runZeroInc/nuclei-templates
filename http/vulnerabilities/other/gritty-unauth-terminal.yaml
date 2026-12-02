@@ -15,7 +15,7 @@ info:
     - https://github.com/bandrel/fastx32shell
     - https://fastx32shell.com
   metadata:
-    runzero-match: service["product"] matches "(?i)coderaiser.gritty"
+    runzero-match: any(each(service["html.titles"]), {# matches "FastX"})
     max-request: 8
     product: gritty
     vendor: coderaiser
