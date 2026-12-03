@@ -19,7 +19,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "IdM Keyrock"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "<p>Thank you for using IdM Keyrock!</p>"})
     fofa-query: body="IdM Keyrock"
     max-request: 1
     product: keyrock

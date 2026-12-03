@@ -12,7 +12,7 @@ info:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "graphql-engine-cdn\\.hasura\\.io"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `graphql-engine-cdn\.hasura\.io`})
     fofa-query: body="graphql-engine-cdn.hasura.io"
     google-query: inurl:"/console" "graphql-engine-cdn.hasura.io"
     max-request: 1
