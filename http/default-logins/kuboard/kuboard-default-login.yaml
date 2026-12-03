@@ -13,7 +13,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Kuboard"}) || runzero-match: any(each(service["html.titles"]), {# matches "^Kuboard Spray"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Kuboard"}) || any(each(service["html.titles"]), {# matches "^Kuboard Spray"})
     fofa-query: title="Kuboard"
     max-request: 2
     product: kuboard
