@@ -1,5 +1,4 @@
 id: gcloud-mysql-local-infile-enabled
-
 info:
   name: Local Infile Enabled in MySQL Database Instances
   author: princechaddha
@@ -12,8 +11,7 @@ info:
     Disable the local_infile flag in your MySQL database instance configuration to enhance security and prevent potential misuse of the feature.
   reference:
     - https://cloud.google.com/sql/docs/mysql/flags
-  tags: cloud,devops,gcp,gcloud,google-cloud-sql,mysql,gcp-cloud-config
-
+  tags: cloud,devops,gcloud,gcp,gcp-cloud-config,google-cloud-sql,mysql
 flow: |
   code(1)
   for(let projectId of iterate(template.projectIds)){
@@ -24,49 +22,41 @@ flow: |
       code(3)
     }
   }
-
-self-contained: true
-
 code:
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[].projectId
+        name: projectIds
+        type: json
     source: |
       gcloud projects list --format="json(projectId)"
-
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
-
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[].name
+        name: sqlInstances
+        type: json
     source: |
       gcloud sql instances list --project $projectId --filter='DATABASE_VERSION:MYSQL*' --format="json(name)"
-
-    extractors:
-      - type: json
-        name: sqlInstances
-        internal: true
-        json:
-          - '.[].name'
-
   - engine:
       - sh
       - bash
-    source: |
-      gcloud sql instances describe asass --project gcp-templates-442409 --format=json | jq '.settings.databaseFlags // [] | map(select(.name=="local_infile")) | .[].value'
-
+    extractors:
+      - dsl:
+          - '"The local_infile flag is enabled for MySQL instance " + sqlInstance + " in project " + projectId'
+          # digest: 490a004630440220520f1e75e8d62e8fe853eaefdb2d6783975ceaec934816d878f362fb5ecaacb5022026ee8ebed34382614f129e08d2acb4315975adc570daa41d3a8378a031062e18:922c64590222798bb761d5b6d8e72950
+        type: dsl
     matchers:
       - type: word
         words:
-          - 'on'
-
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The local_infile flag is enabled for MySQL instance " + sqlInstance + " in project " + projectId'
-
+          - "on"
+    source: |
+      gcloud sql instances describe $sqlInstance --project $projectId --format=json | jq '.settings.databaseFlags // [] | map(select(.name=="local_infile")) | .[].value'
+self-contained: true

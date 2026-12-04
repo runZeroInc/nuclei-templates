@@ -13,45 +13,39 @@ info:
     - https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
   metadata:
     max-request: 2
-  tags: cloud,devops,aws,amazon,cloudwatch,aws-cloud-config
+  tags: amazon,aws,aws-cloud-config,cloud,cloudwatch,devops
 variables:
-  region: "us-east-1"
-
+  region: us-east-1
 flow: |
   code(1)
   for(let AlarmName of iterate(template.alarms)){
     set("alarm", AlarmName)
     code(2)
   }
-
-self-contained: true
 code:
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[]
+        name: alarms
+        type: json
     source: |
       aws cloudwatch describe-alarms --region $region --query 'MetricAlarms[].AlarmName' --output json
-
-    extractors:
-      - type: json
-        name: alarms
-        internal: true
-        json:
-          - '.[]'
-
   - engine:
       - sh
       - bash
-    source: |
-        aws cloudwatch describe-alarms --region $region --alarm-names "DiskWritesOpsAlarm" --query 'MetricAlarms[*].ActionsEnabled'
-
+    extractors:
+      - dsl:
+          - '"The Amazon CloudWatch " + alarm + " does not have any active actions configured"'
+          # digest: 4a0a0047304502205405bea532256f4aafa9fdc8f9426d2fe53ff0d51a97233f3925627c0df94e7a022100fc453b8fe81a9b292c22a3e05d1c64a50a81e5051d6667bf64b088e93854c8a3:922c64590222798bb761d5b6d8e72950
+        type: dsl
     matchers:
       - type: word
         words:
           - "false"
-
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The Amazon CloudWatch " + alarm + " does not have any active actions configured"'
-
+    source: |
+      aws cloudwatch describe-alarms --region $region --alarm-names "$alarm" --query 'MetricAlarms[*].ActionsEnabled'
+self-contained: true
