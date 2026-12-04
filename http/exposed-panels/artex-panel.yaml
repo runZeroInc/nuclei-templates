@@ -10,7 +10,7 @@ info:
   classification:
     cwe-id: CWE-200
   metadata:
-    runzero-match: service["favicon.ico.image.mmh3"] == "-576220750"
+    runzero-match: service["favicon.ico.image.mmh3"] == "-576220750" || any(each(service["html.titles"]), {# matches "^ARTEX"})
     fofa-query: icon_hash="-576220750"
     max-request: 2
     verified: true

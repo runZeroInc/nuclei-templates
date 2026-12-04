@@ -9,7 +9,7 @@ info:
     - https://github.com/firefly-iii/firefly-iii
     - https://www.firefly-iii.org/
   metadata:
-    runzero-match: service["favicon.ico.image.mmh3"] == "-1787895718"
+    runzero-match: service["favicon.ico.image.mmh3"] == "-1787895718" || any(each(service["html.titles"]), {# matches "^Firefly III$"})
     max-request: 1
     product: firefly-iii
     shodan-query: http.favicon.hash:-1787895718

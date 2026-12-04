@@ -16,7 +16,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:go-shiori:shiori:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Shiori - Bookmarks Manager"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Shiori - Bookmarks Manager$"}) || any(each(service["html.titles"]), {# matches "^Login - Shiori$"})
     fofa-query: 'title="Shiori - Bookmarks Manager" || title="Login - Shiori"'
     max-request: 3
     product: shiori
