@@ -27,7 +27,8 @@ http:
 
         dsl:
           - status_code == 200
-          - contains_all(body, "shiori-token", "<title>Shiori - Bookmarks Manager</title>")
+          - contains_any(body, "<title>Shiori - Bookmarks Manager</title>", "<title>Login - Shiori</title>")
+          - contains_any(body, "shiori-token", "shiori-account")
         type: dsl
     max-redirects: 2
     raw:
