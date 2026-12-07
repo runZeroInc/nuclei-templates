@@ -9,43 +9,37 @@ info:
     - https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html
   metadata:
     max-request: 2
-  tags: cloud,devops,aws,amazon,s3,aws-cloud-config
-
+  tags: amazon,aws,aws-cloud-config,cloud,devops,s3
 flow: |
   code(1)
   for(let bucketName of iterate(template.buckets)){
     set("bucket", bucketName)
     code(2)
   }
-
-self-contained: true
 code:
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[]
+        name: buckets
+        type: json # type of the extractor
     source: |
       aws s3api list-buckets --query 'Buckets[*].Name'
-
-    extractors:
-      - type: json # type of the extractor
-        internal: true
-        name: buckets
-        json:
-          - '.[]'
-
   - engine:
       - sh
       - bash
-    source: |
-        aws s3api get-bucket-encryption --bucket cc-prod-log-bucket --query 'ServerSideEncryptionConfiguration.Rules[?ApplyServerSideEncryptionByDefault.SSEAlgorithm==`aws:kms`].BucketKeyEnabled'
-
+    extractors:
+      - dsl:
+          - '"Key is not enabled for S3 Bucket " + bucket'
+          # digest: 4b0a00483046022100880d4e444b81a59784ed70746cec053252fd442be0fd3258d1bf7d0d935ad24602210090691e714a50c5a28125e95c1063fbad4ccf75531bad7683fdffeb7e0d2703ad:922c64590222798bb761d5b6d8e72950
+        type: dsl
     matchers:
       - type: word
         words:
           - false
-
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Key is not enabled for S3 Bucket " + bucket'
-
+    source: |
+      aws s3api get-bucket-encryption --bucket $bucket --query 'ServerSideEncryptionConfiguration.Rules[?ApplyServerSideEncryptionByDefault.SSEAlgorithm==`aws:kms`].BucketKeyEnabled'
+self-contained: true

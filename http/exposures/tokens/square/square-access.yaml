@@ -1,5 +1,4 @@
 id: square-access
-
 info:
   name: Square Access Token
   author: DhiyaneshDK
@@ -9,26 +8,37 @@ info:
     - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/square.yml
     - https://github.com/semgrep/semgrep-rules/blob/develop/generic/secrets/gitleaks/square-access-token.yaml
   metadata:
-    verified: true
     max-request: 1
-  tags: square,token,exposure,vuln
-
+    verified: true
+  tags: exposure,square,third-party,token,vuln
 flow: http(1) && http(2)
-
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    matchers:
-      - type: regex
-        part: body
+  - matchers:
+      - internal: true
         name: token
+        part: body
         regex:
-          - 'EAAAl[^\s]+'
-        internal: true
+          - EAAAl[^\s]+
+        type: regex
+    method: GET
+    path:
+      - '{{BaseURL}}'
+  - disable-path-automerge: true
+    extractors:
+      - dsl:
+          - token
+        # digest: 4a0a00473045022100975eb1eeb4e3e5abe061f4954f63db5481d0fee9e79631441cf3ccdd88d91a7a0220614a79af4b8119752b9953c2f1d68535485c748a9bd5ed3eca6f3d071aa188f0:922c64590222798bb761d5b6d8e72950
 
-  - raw:
+        type: dsl
+    matchers:
+      - condition: and
+        part: body
+        type: word
+        words:
+          - locations
+          - longitude
+          - country
+    raw:
       - |
         @Host: https://connect.squareup.com:443
         GET /v2/locations HTTP/1.1
@@ -36,19 +46,3 @@ http:
         Square-Version: 2023-01-19
         Authorization: Bearer {{token}}
         Content-Type: application/json
-
-    disable-path-automerge: true
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'locations'
-          - 'longitude'
-          - 'country'
-        condition: and
-
-    extractors:
-      - type: dsl
-        dsl:
-          - token
-

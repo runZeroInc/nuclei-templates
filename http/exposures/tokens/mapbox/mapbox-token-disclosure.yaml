@@ -1,5 +1,4 @@
 id: mapbox-token-disclosure
-
 info:
   name: Mapbox Token Disclosure
   author: Devang-Solanki
@@ -11,41 +10,38 @@ info:
     - https://docs.mapbox.com/api/accounts/tokens/#token-format
     - https://docs.mapbox.com/help/getting-started/access-tokens/
   metadata:
-    verified: true
     max-request: 2
-  tags: token,exposure,mapbox,vuln
-
+    product: mapbox
+    vendor: mapbox_project
+    verified: true
+  tags: exposure,mapbox,third-party,token,vuln
 flow: http(1) && http(2)
-
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    matchers:
-      - type: regex
-        part: body
+  - matchers:
+      - internal: true
         name: token
+        part: body
         regex:
-          - 'sk\.eyJ1Ijoi\w+\.[\w-]*'
-        internal: true
+          - sk\.eyJ1Ijoi\w+\.[\w-]*
+        type: regex
+    method: GET
+    path:
+      - '{{BaseURL}}'
+  - disable-path-automerge: true
+    extractors:
+      - dsl:
+          - token
+        # digest: 490a00463044022039c78614a55de3bdbc156c2ce287150b6cdc536dc39b38243b83523bcbd55be30220534776cc08037a6ecdffc3c70a62a557f14ef76f6a46ad996d101afc088ad0d7:922c64590222798bb761d5b6d8e72950
 
-  - raw:
+        type: dsl
+    matchers:
+      - condition: and
+        dsl:
+          - status_code == 200
+          - contains_all(body, "type","query","features")
+        type: dsl
+    raw:
       - |
         @Host: https://api.mapbox.com:443
         GET /geocoding/v5/mapbox.places/Los%20Angeles.json?access_token={{token}} HTTP/1.1
         Host: api.mapbox.com
-
-    disable-path-automerge: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_all(body, "type","query","features")'
-        condition: and
-
-    extractors:
-      - type: dsl
-        dsl:
-          - token
-
