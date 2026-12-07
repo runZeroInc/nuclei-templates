@@ -23,7 +23,16 @@ info:
     verified: true
   tags: bitbucket,detect,discovery,login,panel
 http:
-  - host-redirects: true
+  - extractors:
+      - group: 1
+        name: version
+        part: body
+        regex:
+          - <li>\s*Atlassian Bitbucket\s*<span[^>]*id="product-version"[^>]*>\s*v([\d.]+)\s*<
+        # digest: 4a0a00473045022002cc884d54ce3bd2c3e82aac3fdce0c30e838b2be9a15069b05fa00a5a9f13cb022100f6151e9aa72b99f5311cef37db891629beeb386b1c7bf8ac4e3bb4385e40d6c6:922c64590222798bb761d5b6d8e72950
+
+        type: regex
+    host-redirects: true
     matchers:
       - condition: and
         dsl:
