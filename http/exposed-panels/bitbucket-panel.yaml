@@ -1,8 +1,7 @@
 id: bitbucket-panel
-
 info:
   name: Bitbucket Panel - Detect
-  author: Shivam Kamboj
+  author: Shivam Kamboj, tortuginator
   severity: info
   description: |
     Bitbucket panel was detected. Bitbucket is a Git-based source code repository hosting service owned by Atlassian, providing CI/CD and collaboration features.
@@ -11,32 +10,38 @@ info:
     - https://www.atlassian.com/software/bitbucket
   metadata:
     runzero-match: service["product"] contains "Atlassian:Bitbucket"
-    verified: true
-    max-request: 2
-    vendor: atlassian
-    product: bitbucket
-    shodan-query:
-      - http.title:"Bitbucket"
-      - http.component:"Atlassian Bitbucket"
     fofa-query:
       - title="Bitbucket"
       - body="atlassian-token"
     google-query: intitle:"Bitbucket" inurl:"/login"
-  tags: panel,bitbucket,login,detect,discovery
-
+    max-request: 2
+    product: bitbucket
+    shodan-query:
+      - http.title:"Bitbucket"
+      - http.component:"Atlassian Bitbucket"
+    vendor: atlassian
+    verified: true
+  tags: bitbucket,detect,discovery,login,panel
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
-      - "{{BaseURL}}"
+  - extractors:
+      - group: 1
+        name: version
+        part: body
+        regex:
+          - <li>\s*Atlassian Bitbucket\s*<span[^>]*id="product-version"[^>]*>\s*v([\d.]+)\s*<
+        # digest: 4a0a00473045022002cc884d54ce3bd2c3e82aac3fdce0c30e838b2be9a15069b05fa00a5a9f13cb022100f6151e9aa72b99f5311cef37db891629beeb386b1c7bf8ac4e3bb4385e40d6c6:922c64590222798bb761d5b6d8e72950
 
-    stop-at-first-match: true
+        type: regex
     host-redirects: true
-    max-redirects: 2
     matchers:
-      - type: dsl
+      - condition: and
         dsl:
-          - 'contains_any(body, "com.atlassian.bitbucket.server", "/download/contextbatch/css/bitbucket.page", "/download/contextbatch/js/bitbucket", "bitbucket-webpack-INTERNAL", "bitbucket-header-logo", "bitbucket-theme")'
-          - 'status_code == 200 || status_code == 302'
-        condition: and
-
+          - contains_any(body, "com.atlassian.bitbucket.server", "/download/contextbatch/css/bitbucket.page", "/download/contextbatch/js/bitbucket", "bitbucket-webpack-INTERNAL", "bitbucket-header-logo", "bitbucket-theme")
+          - status_code == 200 || status_code == 302
+        type: dsl
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}/login'
+      - '{{BaseURL}}'
+    stop-at-first-match: true

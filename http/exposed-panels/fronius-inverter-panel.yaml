@@ -11,26 +11,26 @@ info:
     runzero-match: any(each(service["html.titles"]), {# matches "^Fronius Inverter"})
     max-request: 1
     product: fronius-inverter
-    shodan-query: 'http.title:"Fronius Inverter"'
+    shodan-query: http.title:"Fronius Inverter"
     vendor: Fronius
     verified: true
   tags: discovery,fronius,ics,panel,scada,solar
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-    host-redirects: true
-    max-redirects: 2
-    matchers-condition: and
+  - host-redirects: true
     matchers:
-      - type: word
+      - condition: or
         part: body
+        type: word
         words:
-          - '<title>Fronius Inverter</title>'
-          - 'Fronius'
-          - 'inverter'
-        condition: or
-      - type: status
-        status:
+          - <title>Fronius Inverter</title>
+          - Fronius
+      - status:
           - 200
-        # digest: 490a00463044022017daa17ad40cb7933c901b4ce22b0d3370c7ed81c5c5383e8bf1cf401df6eb7f022002b3aae8388878093d835afa02aa240ed68e7e4025329a80b7559c04f7b7dfaf:922c64590222798bb761d5b6d8e72950
+        # digest: 4b0a00483046022100884023d65c9efce9bccefbcc8963239e01c8b2e45d8ea54a0ebac396d13511b102210096cf03bfc375b1caf4722621913d290342ec82263654efe44538365155ed3253:922c64590222798bb761d5b6d8e72950
+
+        type: status
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

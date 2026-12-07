@@ -1,5 +1,4 @@
 id: stackhawk-api
-
 info:
   name: StackHawk API Key
   author: DhiyaneshDK
@@ -9,44 +8,39 @@ info:
     - https://apidocs.stackhawk.com/reference/login
     - https://docs.stackhawk.com/web-app/
   metadata:
-    verified: true
     max-request: 1
-  tags: stackhawk,token,exposure,vuln
-
+    verified: true
+  tags: exposure,stackhawk,third-party,token,vuln
 flow: http(1) && http(2)
-
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    matchers:
-      - type: regex
-        part: body
+  - matchers:
+      - internal: true
         name: token
+        part: body
         regex:
-          - '\b(hawk\.[0-9A-Za-z_-]{20}\.[0-9A-Za-z_-]{20})\b'
-        internal: true
+          - \b(hawk\.[0-9A-Za-z_-]{20}\.[0-9A-Za-z_-]{20})\b
+        type: regex
+    method: GET
+    path:
+      - '{{BaseURL}}'
+  - disable-path-automerge: true
+    extractors:
+      - dsl:
+          - token
+        # digest: 4a0a0047304502200e92b77733fe03ca9b026dd976665b4780479796745ecb328e4dc72aa5c18cea02210081e95382b7bfa05c34b5f309f46e6ed981c887d181a8313cf9e1b3aa2ce567f1:922c64590222798bb761d5b6d8e72950
 
-  - raw:
+        type: dsl
+    matchers:
+      - condition: and
+        dsl:
+          - status_code == 200
+          - contains(body, "token")
+          - contains(content_type, "application/json")
+        type: dsl
+    raw:
       - |
         @Host: https://api.stackhawk.com:443
         GET /api/v1/auth/login HTTP/1.1
         Host: api.stackhawk.com
         X-ApiKey: {{token}}
         Accept: application/json
-
-    disable-path-automerge: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains(body, "token")'
-          - 'contains(content_type, "application/json")'
-        condition: and
-
-    extractors:
-      - type: dsl
-        dsl:
-          - token
-
