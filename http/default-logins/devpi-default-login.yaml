@@ -13,7 +13,7 @@ info:
   classification:
     cwe-id: CWE-522
   metadata:
-    runzero-match: service["product"] matches "(?i)devpi.server"
+    runzero-match: service["http.head.accessControlExposeHeaders"] contains "X-Devpi-Server-Version"
     fofa-query: header="X-Devpi-Server-Version"
     max-request: 2
     product: devpi-server

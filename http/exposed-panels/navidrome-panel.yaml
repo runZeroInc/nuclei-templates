@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:navidrome:navidrome:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Navidrome"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Navidrome$"})
     fofa-query: 'title="Navidrome"'
     product: navidrome
     shodan-query: 'http.title:"Navidrome"'

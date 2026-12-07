@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:radicale:radicale:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Radicale Web Interface"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Radicale Web Interface$"})
     fofa-query: title="Radicale Web Interface"
     max-request: 1
     product: radicale

@@ -13,7 +13,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "window\\.KOEL"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `window\.KOEL`})
     fofa-query: body="window.KOEL" || title="Koel"
     max-request: 2
     product: koel

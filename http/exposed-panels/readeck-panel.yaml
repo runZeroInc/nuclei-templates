@@ -9,7 +9,7 @@ info:
     - https://readeck.org/
     - https://codeberg.org/readeck/readeck
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Readeck"})
+    runzero-match: any(each(service["html.titles"]), {# matches "- Readeck$"})
     fofa-query: title="Readeck"
     max-request: 2
     product: readeck
