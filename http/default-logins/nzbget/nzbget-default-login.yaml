@@ -14,7 +14,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^NZBGet"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^NZBGet$"})
     fofa-query: title="NZBGet" || body="nzbget"
     max-request: 1
     product: nzbget
