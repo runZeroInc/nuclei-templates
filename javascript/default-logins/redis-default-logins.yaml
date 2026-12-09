@@ -1,5 +1,4 @@
 id: redis-default-logins
-
 info:
   name: Redis - Default Logins
   author: tarunKoyalwar
@@ -7,32 +6,30 @@ info:
   description: |
     Redis service was accessed with easily guessed credentials.
   metadata:
+    fofa-query: protocol="redis"
     max-request: 6
-    shodan-query:
-      - product:"redis"
-      - http.title:"airflow - dags" || http.html:"apache airflow"
-      - http.title:"sign in - airflow"
-    product: airflow
-    vendor: apache
-    fofa-query:
-      - apache airflow
-      - title="airflow - dags" || http.html:"apache airflow"
-      - title="sign in - airflow"
-    google-query:
-      - intitle:"airflow - dags" || http.html:"apache airflow"
-      - intitle:"sign in - airflow"
-  tags: js,redis,default-login,network,vuln
-
+    product: redis
+    shodan-query: product:"redis"
+    vendor: redis
+  tags: default-login,js,network,redis,vuln
 javascript:
-  - pre-condition: |
-      isPortOpen(Host,Port)
+  - args:
+      Host: '{{Host}}'
+      Password: '{{passwords}}'
+      Port: "6379"
     code: |
       var m = require("nuclei/redis");
       m.GetServerInfoAuth(Host,Port,Password);
-    args:
-      Host: "{{Host}}"
-      Port: "6379"
-      Password: "{{passwords}}"
+    matchers:
+      - type: word
+        words:
+          - redis_version
+      - negative: true
+        type: word
+        words:
+          - redis_mode:sentinel
+          # digest: 4a0a00473045022100cacde0cfa90832f938298ee2212bf6a760848cd0c2c4a2c4209eb556184855570220056d660bb77f24bbb0ca53558a2655022cfa5329091717d1e03e4736c442dc46:922c64590222798bb761d5b6d8e72950
+    matchers-condition: and
     payloads:
       passwords:
         - ""
@@ -40,16 +37,6 @@ javascript:
         - password
         - admin
         - iamadmin
+    pre-condition: |
+      isPortOpen(Host,Port)
     stop-at-first-match: true
-
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "redis_version"
-
-      - type: word
-        negative: true
-        words:
-          - "redis_mode:sentinel"
-
