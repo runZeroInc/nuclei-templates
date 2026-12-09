@@ -1,5 +1,4 @@
 id: redis-detect
-
 info:
   name: Redis Service - Detect
   author: pussycat0x
@@ -9,37 +8,27 @@ info:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
   metadata:
-    verified: true
+    fofa-query: protocol="redis"
     max-request: 2
-    shodan-query:
-      - product:"redis"
-      - http.title:"airflow - dags" || http.html:"apache airflow"
-      - http.title:"sign in - airflow"
-    product: airflow
-    vendor: apache
-    fofa-query:
-      - apache airflow
-      - title="airflow - dags" || http.html:"apache airflow"
-      - title="sign in - airflow"
-    google-query:
-      - intitle:"airflow - dags" || http.html:"apache airflow"
-      - intitle:"sign in - airflow"
-  tags: network,redis,detect,detection,tcp,discovery
+    product: redis
+    shodan-query: product:"redis"
+    vendor: redis
+    verified: true
+  tags: detect,detection,discovery,network,redis,tcp
 tcp:
-  - inputs:
+  - host:
+      - '{{Hostname}}'
+      - tls://{{Hostname}}
+    inputs:
       - data: "*1\r\n$4\r\ninfo\r\n"
+    matchers:
+      - condition: or
+        # digest: 4a0a00473045022011aa5ca92aa1b4ccd1bd6bee38cbf3f797ce409dfd2b730c1575ccc3e64f0e300221008bf478331c96f7df735b248a8ebe63f63f3dbb230bcee19aae67213a0cceed77:922c64590222798bb761d5b6d8e72950
 
-    host:
-      - "{{Hostname}}"
-      - "tls://{{Hostname}}"
+        type: word
+        words:
+          - DENIED Redis
+          - CONFIG REWRITE
+          - NOAUTH Authentication
     port: 6379,6380
     read-size: 1024
-
-    matchers:
-      - type: word
-        words:
-          - "DENIED Redis"
-          - "CONFIG REWRITE"
-          - "NOAUTH Authentication"
-        condition: or
-

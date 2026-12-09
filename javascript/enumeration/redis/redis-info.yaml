@@ -1,5 +1,4 @@
 id: redis-info
-
 info:
   name: Redis Info - Detect
   author: DhiyaneshDK
@@ -9,37 +8,22 @@ info:
   reference:
     - https://nmap.org/nsedoc/scripts/redis-info.html
   metadata:
+    fofa-query: protocol="redis"
     max-request: 1
-    shodan-query:
-      - product:"redis"
-      - http.title:"airflow - dags" || http.html:"apache airflow"
-      - http.title:"sign in - airflow"
-    product: airflow
-    vendor: apache
-    fofa-query:
-      - apache airflow
-      - title="airflow - dags" || http.html:"apache airflow"
-      - title="sign in - airflow"
-    google-query:
-      - intitle:"airflow - dags" || http.html:"apache airflow"
-      - intitle:"sign in - airflow"
-  tags: js,redis,network,enum,discovery
-
+    product: redis
+    shodan-query: product:"redis"
+    vendor: redis
+  tags: discovery,enum,js,network,redis
 javascript:
-  - pre-condition: |
-      isPortOpen(Host,Port);
+  - args:
+      Host: '{{Host}}'
+      Port: "6379"
     code: |
       const redis = require('nuclei/redis');
       const info = redis.GetServerInfo(Host,Port);
       Export(info);
-
-    args:
-      Host: "{{Host}}"
-      Port: "6379"
-
     extractors:
-      - type: regex
-        part: response
+      - part: response
         regex:
           - redis_version:(\d+\.\d+\.\d+)
           - os:(.*?)\\r\\n
@@ -51,4 +35,8 @@ javascript:
           - connected_slaves:(\d+)
           - used_memory_human:(\d+\.\d+[KMGTPEZY]?)
           - role:(\w+)
+        # digest: 490a00463044021f4c4be18cd389cca4ed92322673fcf9c95fde59eed8ad392461fbf60e4564e2022100f7ecc0652752d17afbe968dc48875e737112984dd17e8b1f86752bcd9d7bbe75:922c64590222798bb761d5b6d8e72950
 
+        type: regex
+    pre-condition: |
+      isPortOpen(Host,Port);

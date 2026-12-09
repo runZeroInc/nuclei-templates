@@ -1,49 +1,37 @@
 id: api-openai
-
 info:
   name: OpenAI API Test
   author: geeknik
   severity: info
   reference:
-    - https://platform.openai.com/docs/api-reference
+    - https://platform.openai.com/docs/api-reference/models/list
+    - https://platform.openai.com/docs/deprecations
   metadata:
-    verified: true
     max-request: 1
-  tags: token-spray,openai,ai
-
-self-contained: true
-
+    verified: true
+  tags: ai,openai,token-spray
 http:
-  - method: POST
-    path:
-      - "https://api.openai.com/v1/chat/completions"
-
-    body: |
-      {
-        "model": "gpt-3.5-turbo",
-        "messages": [
-          {"role": "system", "content": "You are a helpful assistant designed to output JSON."},
-          {"role": "user", "content": "Who won the world series in 2020?"}
-        ]
-      }
-
-    headers:
-      Content-Type: application/json
+  - headers:
       Authorization: Bearer {{token}}
-
-    matchers-condition: and
     matchers:
-      - type: word
-        part: body
+      - part: body
+        type: word
         words:
-          - 'Los Angeles Dodgers'
-
-      - type: word
-        part: body
-        words:
-          - 'invalid_request_error'
-          - 'Incorrect API key'
-          - 'invalid_api_key'
-        condition: or
+          - '"owned_by"'
+      - condition: or
         negative: true
-
+        part: body
+        type: word
+        words:
+          - invalid_request_error
+          - Incorrect API key
+          - invalid_api_key
+      - status:
+          - 200
+          # digest: 490a00463044022012fc0a6fed9c28ecebddff0dfcdbb7cf36f2d7c6cbc065c29aac57dc7e81db27022046b066b60b38ce8cc4c0c39b81f57c1dde3992b8aad41ef698d8d0d0df2ea72c:922c64590222798bb761d5b6d8e72950
+        type: status
+    matchers-condition: and
+    method: GET
+    path:
+      - https://api.openai.com/v1/models
+self-contained: true
