@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-1393
     cpe: cpe:2.3:a:gerapy:gerapy:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Gerapy"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Gerapy$"})
     fofa-query: title="Gerapy"
     max-request: 1
     product: gerapy

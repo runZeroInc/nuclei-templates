@@ -17,7 +17,7 @@ info:
     cvss-score: 9.1
     cwe-id: CWE-290,CWE-647
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "opencloud"})
+    runzero-match: any(each(service["html.titles"]), {# matches "OpenCloud"})
     fofa-query: title="opencloud"
     max-request: 2
     product: opencloud
