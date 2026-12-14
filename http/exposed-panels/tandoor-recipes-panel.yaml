@@ -8,7 +8,7 @@ info:
     - https://tandoor.dev/
     - https://github.com/TandoorRecipes/recipes
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "Tandoor Recipe Manager"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "^Tandoor$"})
     fofa-query: title="Tandoor"
     product: tandoor
     shodan-query: html:"Tandoor Recipe Manager"

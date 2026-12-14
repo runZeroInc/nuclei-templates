@@ -9,7 +9,7 @@ info:
     - https://kyverno.github.io/policy-reporter/
     - https://github.com/kyverno/policy-reporter-ui
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Policy Reporter UI"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Policy Reporter UI"})
     fofa-query: 'title="Policy Reporter UI"'
     product: policy-reporter-ui
     shodan-query: 'http.title:"Policy Reporter UI"'
