@@ -14,7 +14,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "gravitee-logo-cyan\\.svg"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `gravitee-logo-cyan\.svg`})
     fofa-query: body="gravitee-logo-cyan.svg"
     max-request: 2
     product: api_management

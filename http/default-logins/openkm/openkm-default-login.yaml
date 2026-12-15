@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:openkm:openkm:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "OpenKM"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^OpenKM"})
     fofa-query: title="OpenKM" || body="OpenKM"
     max-request: 1
     product: openkm

@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:sismics:teedy:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Teedy"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Teedy$"})
     fofa-query: title="Teedy"
     max-request: 2
     product: teedy

@@ -14,7 +14,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "OCS Inventory"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^OCS Inventory$"})
     fofa-query: title="OCS Inventory" || body="ocsreports"
     max-request: 1
     product: ocs_inventory
