@@ -1,5 +1,4 @@
 id: txt-service-detect
-
 info:
   name: DNS TXT Service - Detect
   author: rxerium
@@ -9,493 +8,742 @@ info:
   reference:
     - https://www.abenezer.ca/blog/services-companies-use-txt-records
   metadata:
-    verified: true
     max-request: 1
-  tags: dns,txt,txt-service,discovery
-
+    verified: true
+  tags: discovery,dns,txt,txt-service
 dns:
-  - name: "{{FQDN}}"
-    type: TXT
-
+  - matchers:
+      - name: keybase
+        type: word
+        words:
+          - keybase-site-verification
+      - name: salesloft-drift
+        type: word
+        words:
+          - drift-domain-verification
+      - name: proton-mail
+        type: word
+        words:
+          - protonmail-verification
+      - name: webex
+        type: word
+        words:
+          - webexdomainverification
+      - name: apple
+        type: word
+        words:
+          - apple-domain-verification
+      - name: facebook
+        type: word
+        words:
+          - facebook-domain-verification
+      - name: autodesk
+        type: word
+        words:
+          - autodesk-domain-verification
+      - name: stripe
+        type: word
+        words:
+          - stripe-verification
+      - name: atlassian
+        type: word
+        words:
+          - atlassian-domain-verification
+      - name: adobe-sign
+        type: word
+        words:
+          - adobe-sign-verification
+      - name: zoho
+        type: word
+        words:
+          - zoho-verification
+      - condition: or
+        name: have-i-been-pwned
+        type: word
+        words:
+          - have-i-been-pwned-verification
+          - hibp-verify
+      - name: knowbe4
+        type: word
+        words:
+          - knowbe4-site-verification
+      - name: jamf
+        type: word
+        words:
+          - jamf-site-verification
+      - name: parallels
+        type: word
+        words:
+          - parallels-domain-verification
+      - name: dropbox
+        type: word
+        words:
+          - dropbox-domain-verification
+      - name: vmware-cloud
+        type: word
+        words:
+          - vmware-cloud-verification
+      - name: canva
+        type: word
+        words:
+          - canva-site-verification
+      - name: mongodb
+        type: word
+        words:
+          - mongodb-site-verification
+      - name: slack
+        type: word
+        words:
+          - slack-domain-verification
+      - name: teamViewer
+        type: word
+        words:
+          - teamviewer-sso-verification
+      - name: bugcrowd
+        type: word
+        words:
+          - bugcrowd-verification
+      - name: cisco
+        type: word
+        words:
+          - cisco-site-verification
+      - name: palo-alto-networks
+        type: word
+        words:
+          - paloaltonetworks-site-verification
+      - name: twilio
+        type: word
+        words:
+          - twilio-domain-verification
+      - name: dell-technologies
+        type: word
+        words:
+          - dell-technologies-domain-verification
+      - name: 1password
+        type: word
+        words:
+          - 1password-site-verification
+      - name: duo
+        type: word
+        words:
+          - duo_sso_verification
+      - name: sophos
+        type: word
+        words:
+          - sophos-domain-verification
+      - name: pinterest
+        type: word
+        words:
+          - pinterest-site-verification
+      - name: citrix
+        type: word
+        words:
+          - citrix-verification-code
+      - name: zapier
+        type: word
+        words:
+          - zapier-domain-verification-challenge
+      - name: uber
+        type: word
+        words:
+          - uber-domain-verification
+      - name: zoom
+        type: word
+        words:
+          - zoom-domain-verification
+      - name: lastpass
+        type: word
+        words:
+          - lastpass-verification-code
+      - name: google-workspace
+        type: word
+        words:
+          - google-site-verification
+      - name: flexera
+        type: word
+        words:
+          - flexera-domain-verification
+      - name: yandex
+        type: word
+        words:
+          - yandex-verification
+      - name: calendly
+        type: word
+        words:
+          - calendly-site-verification
+      - name: docusign
+        type: word
+        words:
+          - docusign
+      - name: whimsical
+        type: word
+        words:
+          - whimsical
+      - name: nintex
+        type: word
+        words:
+          - nintex.
+      - name: openai
+        type: word
+        words:
+          - openai-domain-verification
+      - name: mailerlite
+        type: word
+        words:
+          - mailerlite-domain-verification
+      - name: docker
+        type: word
+        words:
+          - docker-verification
+      - name: shopify
+        type: word
+        words:
+          - shopify-verification-code
+      - name: smartsheet
+        type: word
+        words:
+          - smartsheet-site-validation
+      - name: site24x7
+        type: word
+        words:
+          - site24x7-signals-domain-verification
+      - name: dynatrace
+        type: word
+        words:
+          - dynatrace-site-verification
+      - condition: or
+        name: cisco-cloud-intelligence
+        type: word
+        words:
+          - cisco-ci-domain-verification
+          - ciscocidomainverification
+      - name: infor-cloudsuite
+        type: word
+        words:
+          - infor-cloudsuite-domain-verification
+      - name: postman
+        type: word
+        words:
+          - postman-domain-verification
+      - name: miro
+        type: word
+        words:
+          - miro-verification
+      - name: microsoft-federation
+        type: word
+        words:
+          - msfpkey
+      - name: dynamics-365-marketing
+        type: word
+        words:
+          - d365mktkey
+      - name: zoom-alternative
+        type: word
+        words:
+          - zoom_verify
+      - condition: or
+        name: brevo
+        type: word
+        words:
+          - brevo-code
+          - sendinblue-code
+      - name: perplexity-ai
+        type: word
+        words:
+          - perplexity-ai-domain-verification
+      - condition: or
+        name: pexip
+        type: word
+        words:
+          - pexip-ms-tenant-domain-verification
+          - pexip-portal-domain-verification
+      - name: anthropic
+        type: word
+        words:
+          - anthropic-domain-verification
+      - name: airtable
+        type: word
+        words:
+          - airtable-verification
+      - name: wrike
+        type: word
+        words:
+          - wrike-verification
+      - name: salesforce-pardot
+        type: word
+        words:
+          - pardot
+      - name: notion
+        type: word
+        words:
+          - notion-domain-verification
+      - name: jetbrains
+        type: word
+        words:
+          - jetbrains-domain-verification
+      - name: onetrust
+        type: word
+        words:
+          - onetrust-domain-verification
+      - name: nulab
+        type: word
+        words:
+          - nulab-verification-code
+      - name: sap-successfactors
+        type: word
+        words:
+          - successfactors-site-verification
+      - name: synthesia
+        type: word
+        words:
+          - synthesia
+      - name: monday
+        type: word
+        words:
+          - monday-com-verification
+      - name: globalsign
+        type: word
+        words:
+          - globalsign-domain-verification
+      - name: heyhack
+        type: word
+        words:
+          - heyhack-verification
+      - name: foxit
+        type: word
+        words:
+          - foxit-domain-verification
+      - name: facebook-workplace
+        type: word
+        words:
+          - workplace-domain-verification
+      - name: pendo
+        type: word
+        words:
+          - pendo-domain-verification
+      - name: stytch
+        type: word
+        words:
+          - stytch_verification_dns
+      - name: mixpanel
+        type: word
+        words:
+          - mixpanel-domain-verify
+      - name: astro
+        type: word
+        words:
+          - astro-domain-verification
+      - name: box
+        type: word
+        words:
+          - box-domain-verification
+      - name: wiz
+        type: word
+        words:
+          - wiz-domain-verification
+      - name: figma
+        type: word
+        words:
+          - figma-domain-verification
+      - name: solarwinds
+        type: word
+        words:
+          - solarwinds-service0desk-verification
+      - condition: or
+        name: hubspot
+        type: word
+        words:
+          - hubspot-domain-verification
+          - hubspot-developer-verification
+      - name: microsoft-domain
+        type: word
+        words:
+          - ms-domain-verification
+      - name: swisssign
+        type: word
+        words:
+          - swisssign-check
+      - name: infoblox
+        type: word
+        words:
+          - infoblox-domain-mastery
+      - name: ahrefs
+        type: word
+        words:
+          - ahrefs-site-verification
+      - name: logmein
+        type: word
+        words:
+          - logmein-verification-code
+      - name: mailru
+        type: word
+        words:
+          - mailru-verification
+      - name: mandrill
+        type: word
+        words:
+          - mandrill_verify
+      - name: nitro
+        type: word
+        words:
+          - nitro-verification-code
+      - name: parkable
+        type: word
+        words:
+          - parkable-domain-verification
+      - name: seculio
+        type: word
+        words:
+          - seculio-domain-verification-code
+      - name: trustpilot
+        type: word
+        words:
+          - trustpilot-one-time-verification
+      - name: esputnik
+        type: word
+        words:
+          - esputnik-verification
+      - name: atlassian-sending
+        type: word
+        words:
+          - atlassian-sending-domain-verification
+      - name: microsoft-office365
+        type: word
+        words:
+          - MS=
+      - name: adobe-idp
+        type: word
+        words:
+          - adobe-idp-site-verification
+      - name: amazon-ses
+        type: word
+        words:
+          - amazonses
+      - name: google-gws-recovery
+        type: word
+        words:
+          - google-gws-recovery-domain-verification
+      - name: cisco-intersight
+        type: word
+        words:
+          - intersight=
+      - name: hackerone
+        type: word
+        words:
+          - h1-domain-verification
+      - name: hashicorp-cloud
+        type: word
+        words:
+          - hcp-domain-verification
+      - name: ibm-id
+        type: word
+        words:
+          - ibmid=
+      - name: hpe-greenlake
+        type: word
+        words:
+          - hpe-greenlake-domain-verification
+      - name: cloudflare-dashboard-sso
+        type: word
+        words:
+          - cloudflare_dashboard_sso
+      - name: liveramp
+        type: word
+        words:
+          - liveramp-site-verification
+      - name: atlassian-statuspage
+        type: word
+        words:
+          - status-page-domain-verification
+      - name: vmware-cloudhealth
+        type: word
+        words:
+          - cloudhealth=
+      - name: yahoo
+        type: word
+        words:
+          - yahoo-verification-key
+      - name: sitecore
+        type: word
+        words:
+          - sitecore-domain-verification
+      - name: remarkable
+        type: word
+        words:
+          - remarkable-domain-verification
+      - name: snowflake
+        type: word
+        words:
+          - snowflake-verification
+      - name: klaviyo
+        type: word
+        words:
+          - klaviyo-site-verification
+      - name: twilio-segment
+        type: word
+        words:
+          - segment-site-verification
+      - name: elevenlabs
+        type: word
+        words:
+          - elevenlabs=
+      - name: traction-guest
+        type: word
+        words:
+          - traction-guest=
+      - name: lucidlink
+        type: word
+        words:
+          - lucidlink-verification
+      - name: bluebeam
+        type: word
+        words:
+          - bluebeam-verification
+      - name: lucid
+        type: word
+        words:
+          - lucid-verification
+      - name: schneider-ecostruxure
+        type: word
+        words:
+          - ecostruxure-it-verification
+      - name: sinch
+        type: word
+        words:
+          - sinch-domain-verification
+      - name: emma
+        type: word
+        words:
+          - e2ma-verification
+      - name: extensis
+        type: word
+        words:
+          - extensis-domain-verification
+      - name: amazon-kiro
+        type: word
+        words:
+          - kiro-site-verification
+      - name: censys
+        type: word
+        words:
+          - censys-domain-verification
+      - name: appspace
+        type: word
+        words:
+          - appspace-domain-verification
+      - name: zywave
+        type: word
+        words:
+          - zywave-domain-verification
+      - name: lovable
+        type: word
+        words:
+          - lovable_verification
+      - name: loom
+        type: word
+        words:
+          - loom-site-verification
+      - name: linear
+        type: word
+        words:
+          - linear-domain-verification
+      - name: windsurf
+        type: word
+        words:
+          - windsurf-verification
+      - name: unity-sso
+        type: word
+        words:
+          - unity-sso-verification
+      - name: reachdesk
+        type: word
+        words:
+          - reachdesk-verification
+      - name: matillion
+        type: word
+        words:
+          - matillion
+      - name: browserstack
+        type: word
+        words:
+          - browserstack-domain-verification
+      - name: amazon-business
+        type: word
+        words:
+          - amazon-business-verification
+      - name: safebreach
+        type: word
+        words:
+          - safebreach-domain-verification
+      - name: launchdarkly
+        type: word
+        words:
+          - launchdarkly-domain-verification
+      - name: kong-insomnia
+        type: word
+        words:
+          - insomnia-validation
+      - name: safetyculture
+        type: word
+        words:
+          - safetyculture-domain-verification
+      - name: new-relic
+        type: word
+        words:
+          - new-relic-domain-verification
+      - name: linkedin
+        type: word
+        words:
+          - linkedin-site-verification
+      - name: gitkraken
+        type: word
+        words:
+          - gitkraken-domain-verification
+      - name: datadome
+        type: word
+        words:
+          - datadome-domain-verify
+      - name: tiktok-developers
+        type: word
+        words:
+          - tiktok-developers-site-verification
+      - name: mindmanager
+        type: word
+        words:
+          - mindmanager-verification
+      - name: beautiful-ai
+        type: word
+        words:
+          - beautifulai-site-verification
+      - name: arcules
+        type: word
+        words:
+          - arcules-domain-verification
+      - name: alibaba-cloud
+        type: word
+        words:
+          - aliyun-site-verification
+      - name: spycloud
+        type: word
+        words:
+          - spycloud-domain-verification
+      - name: poppulo
+        type: word
+        words:
+          - poppulo-domain-verification
+      - name: parsec
+        type: word
+        words:
+          - parsec-domain-verification
+      - name: intercom
+        type: word
+        words:
+          - intercom-domain-validation
+      - name: heygen
+        type: word
+        words:
+          - heygen-verification
+      - name: gitpod
+        type: word
+        words:
+          - gitpod-verification
+      - name: confluent
+        type: word
+        words:
+          - confluent-verification
+      - name: bill-one
+        type: word
+        words:
+          - bill-one-domain-verification
+      - name: axway-amplify
+        type: word
+        words:
+          - axway-amplify
+      - name: validity
+        type: word
+        words:
+          - validity-domain-verification
+      - name: securiti
+        type: word
+        words:
+          - securiti-verification-id
+      - name: samsung
+        type: word
+        words:
+          - samsung-domain-verification
+      - name: prodpad
+        type: word
+        words:
+          - prodpad-domain-verification
+      - name: jumio
+        type: word
+        words:
+          - jumio-up-idp-domain-verification
+      - name: illumina
+        type: word
+        words:
+          - illumina-verification
+      - name: gather
+        type: word
+        words:
+          - gather-domain-verification
+      - name: fortinet-fortiphish
+        type: word
+        words:
+          - fortinet-fortiphish-site-verification
+      - name: fireflies
+        type: word
+        words:
+          - fireflies-verification
+      - name: doordash
+        type: word
+        words:
+          - doordash-verification
+      - name: detectify
+        type: word
+        words:
+          - detectify-verification
+      - name: deepl
+        type: word
+        words:
+          - deepl-domain-verification
+      - name: coursera
+        type: word
+        words:
+          - coursera-domain-verification
+      - name: coda
+        type: word
+        words:
+          - coda-verification
+      - name: cloudbees
+        type: word
+        words:
+          - cloudbees-domain-verification
+      - name: clickhouse
+        type: word
+        words:
+          - clickhouse-verification
+      - name: bitrise
+        type: word
+        words:
+          - bitrise-verification
+      - name: applause
+        type: word
+        words:
+          - applause-verification
+      - name: apperio
+        type: word
+        words:
+          - apperio-domain-verification
+      - name: adobe-aem
+        type: word
+        words:
+          - adobe-aem-verification
+      - name: abuseipdb
+        type: word
+        words:
+          - abuseipdb-verification
+          # digest: 4a0a00473045022062a79514849cb7841bad5ecebb5c0bc05a368d2c9768e8542d815ea0ab669c4b022100bf557c3fb92eb2be5f36082f2a471241948d8b66900c260809d726f15d257158:922c64590222798bb761d5b6d8e72950
     matchers-condition: or
-    matchers:
-      - type: word
-        name: "keybase"
-        words:
-          - "keybase-site-verification"
-
-      - type: word
-        name: "salesloft-drift"
-        words:
-          - "drift-domain-verification"
-
-      - type: word
-        name: "proton-mail"
-        words:
-          - "protonmail-verification"
-
-      - type: word
-        name: "webex"
-        words:
-          - "webexdomainverification"
-
-      - type: word
-        name: "apple"
-        words:
-          - "apple-domain-verification"
-
-      - type: word
-        name: "facebook"
-        words:
-          - "facebook-domain-verification"
-
-      - type: word
-        name: "autodesk"
-        words:
-          - "autodesk-domain-verification"
-
-      - type: word
-        name: "stripe"
-        words:
-          - "stripe-verification"
-
-      - type: word
-        name: "atlassian"
-        words:
-          - "atlassian-domain-verification"
-
-      - type: word
-        name: "adobe-sign"
-        words:
-          - "adobe-sign-verification"
-
-      - type: word
-        name: "zoho"
-        words:
-          - "zoho-verification"
-
-      - type: word
-        name: "have-i-been-pwned"
-        words:
-          - "have-i-been-pwned-verification"
-
-      - type: word
-        name: "knowbe4"
-        words:
-          - "knowbe4-site-verification"
-
-      - type: word
-        name: "jamf"
-        words:
-          - "jamf-site-verification"
-
-      - type: word
-        name: "parallels"
-        words:
-          - "parallels-domain-verification"
-
-      - type: word
-        name: "dropbox"
-        words:
-          - "dropbox-domain-verification"
-
-      - type: word
-        name: "vmware-cloud"
-        words:
-          - "vmware-cloud-verification"
-
-      - type: word
-        name: "canva"
-        words:
-          - "canva-site-verification"
-
-      - type: word
-        name: "mongodb"
-        words:
-          - "mongodb-site-verification"
-
-      - type: word
-        name: "slack"
-        words:
-          - "slack-domain-verification"
-
-      - type: word
-        name: "teamViewer"
-        words:
-          - "teamviewer-sso-verification"
-
-      - type: word
-        name: "bugcrowd"
-        words:
-          - "bugcrowd-verification"
-
-      - type: word
-        name: "cisco"
-        words:
-          - "cisco-site-verification"
-
-      - type: word
-        name: "palo-alto-networks"
-        words:
-          - "paloaltonetworks-site-verification"
-
-      - type: word
-        name: "twilio"
-        words:
-          - "twilio-domain-verification"
-
-      - type: word
-        name: "dell-technologies"
-        words:
-          - "dell-technologies-domain-verification"
-
-      - type: word
-        name: "1password"
-        words:
-          - "1password-site-verification"
-
-      - type: word
-        name: "duo"
-        words:
-          - "duo_sso_verification"
-
-      - type: word
-        name: "sophos"
-        words:
-          - "sophos-domain-verification"
-
-      - type: word
-        name: "pinterest"
-        words:
-          - "pinterest-site-verification"
-
-      - type: word
-        name: "citrix"
-        words:
-          - "citrix-verification-code"
-
-      - type: word
-        name: "zapier"
-        words:
-          - "zapier-domain-verification-challenge"
-
-      - type: word
-        name: "uber"
-        words:
-          - "uber-domain-verification"
-
-      - type: word
-        name: "zoom"
-        words:
-          - "zoom-domain-verification"
-
-      - type: word
-        name: "lastpass"
-        words:
-          - "lastpass-verification-code"
-
-      - type: word
-        name: "google-workspace"
-        words:
-          - "google-site-verification"
-
-      - type: word
-        name: "flexera"
-        words:
-          - "flexera-domain-verification"
-
-      - type: word
-        name: "yandex"
-        words:
-          - "yandex-verification"
-
-      - type: word
-        name: "calendly"
-        words:
-          - "calendly-site-verification"
-
-      - type: word
-        name: "docusign"
-        words:
-          - "docusign"
-
-      - type: word
-        name: "whimsical"
-        words:
-          - "whimsical"
-
-      - type: word
-        name: "nintex"
-        words:
-          - "nintex."
-
-      - type: word
-        name: "openai"
-        words:
-          - "openai-domain-verification"
-
-      - type: word
-        name: "mailerlite"
-        words:
-          - "mailerlite-domain-verification"
-
-      - type: word
-        name: "docker"
-        words:
-          - "docker-verification"
-
-      - type: word
-        name: "shopify"
-        words:
-          - "shopify-verification-code"
-
-      - type: word
-        name: "smartsheet"
-        words:
-          - "smartsheet-site-validation"
-
-      - type: word
-        name: "site24x7"
-        words:
-          - "site24x7-signals-domain-verification"
-
-      - type: word
-        name: "dynatrace"
-        words:
-          - "dynatrace-site-verification"
-
-      - type: word
-        name: "cisco-cloud-intelligence"
-        words:
-          - "cisco-ci-domain-verification"
-
-      - type: word
-        name: "infor-cloudsuite"
-        words:
-          - "infor-cloudsuite-domain-verification"
-
-      - type: word
-        name: "postman"
-        words:
-          - "postman-domain-verification"
-
-      - type: word
-        name: "miro"
-        words:
-          - "miro-verification"
-
-      - type: word
-        name: "microsoft-federation"
-        words:
-          - "msfpkey"
-
-      - type: word
-        name: "dynamics-365-marketing"
-        words:
-          - "d365mktkey"
-
-      - type: word
-        name: "zoom-alternative"
-        words:
-          - "zoom_verify"
-
-      - type: word
-        name: "brevo"
-        words:
-          - "brevo-code"
-
-      - type: word
-        name: "perplexity-ai"
-        words:
-          - "perplexity-ai-domain-verification"
-
-      - type: word
-        name: "pexip"
-        words:
-          - "pexip-ms-tenant-domain-verification"
-
-      - type: word
-        name: "anthropic"
-        words:
-          - "anthropic-domain-verification"
-
-      - type: word
-        name: "airtable"
-        words:
-          - "airtable-verification"
-
-      - type: word
-        name: "wrike"
-        words:
-          - "wrike-verification"
-
-      - type: word
-        name: "salesforce-pardot"
-        words:
-          - "pardot"
-
-      - type: word
-        name: "notion"
-        words:
-          - "notion-domain-verification"
-
-      - type: word
-        name: "jetbrains"
-        words:
-          - "jetbrains-domain-verification"
-
-      - type: word
-        name: "onetrust"
-        words:
-          - "onetrust-domain-verification"
-
-      - type: word
-        name: "nulab"
-        words:
-          - "nulab-verification-code"
-
-      - type: word
-        name: "sap-successfactors"
-        words:
-          - "successfactors-site-verification"
-
-      - type: word
-        name: "synthesia"
-        words:
-          - "synthesia"
-
-      - type: word
-        name: "monday"
-        words:
-          - "monday-com-verification"
-
-      - type: word
-        name: "globalsign"
-        words:
-          - "globalsign-domain-verification"
-
-      - type: word
-        name: "heyhack"
-        words:
-          - "heyhack-verification"
-
-      - type: word
-        name: "foxit"
-        words:
-          - "foxit-domain-verification"
-
-      - type: word
-        name: "facebook-workplace"
-        words:
-          - "workplace-domain-verification"
-
-      - type: word
-        name: "pendo"
-        words:
-          - "pendo-domain-verification"
-
-      - type: word
-        name: "stytch"
-        words:
-          - "stytch_verification_dns"
-
-      - type: word
-        name: "mixpanel"
-        words:
-          - "mixpanel-domain-verify"
-
-      - type: word
-        name: "astro"
-        words:
-          - "astro-domain-verification"
-
-      - type: word
-        name: "box"
-        words:
-          - "box-domain-verification"
-
-      - type: word
-        name: "wiz"
-        words:
-          - "wiz-domain-verification"
-
-      - type: word
-        name: "figma"
-        words:
-          - "figma-domain-verification"
-
-      - type: word
-        name: "solarwinds"
-        words:
-          - "solarwinds-service0desk-verification"
-
-      - type: word
-        name: "hubspot"
-        words:
-          - "hubspot-domain-verification"
-
-      - type: word
-        name: "microsoft-domain"
-        words:
-          - "ms-domain-verification"
-
-      - type: word
-        name: "swisssign"
-        words:
-          - "swisssign-check"
-
-      - type: word
-        name: "infoblox"
-        words:
-          - "infoblox-domain-mastery"
-
-      - type: word
-        name: "ahrefs"
-        words:
-          - "ahrefs-site-verification"
-
-      - type: word
-        name: "logmein"
-        words:
-          - "logmein-verification-code"
-
-      - type: word
-        name: "mailru"
-        words:
-          - "mailru-verification"
-
-      - type: word
-        name: "mandrill"
-        words:
-          - "mandrill_verify"
-
-      - type: word
-        name: "nitro"
-        words:
-          - "nitro-verification-code"
-
-      - type: word
-        name: "parkable"
-        words:
-          - "parkable-domain-verification"
-
-      - type: word
-        name: "seculio"
-        words:
-          - "seculio-domain-verification-code"
-
-      - type: word
-        name: "trustpilot"
-        words:
-          - "trustpilot-one-time-verification"
-
-      - type: word
-        name: "esputnik"
-        words:
-          - "esputnik-verification"
-
-      - type: word
-        name: "atlassian-sending"
-        words:
-          - "atlassian-sending-domain-verification"
-
+    name: '{{FQDN}}'
+    type: TXT
