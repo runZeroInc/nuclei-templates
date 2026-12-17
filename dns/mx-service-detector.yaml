@@ -11,12 +11,16 @@ info:
   tags: discovery,dns,service
 dns:
   - matchers:
-      - name: Office 365
+      - condition: or
+        name: Office 365
         type: word
         words:
           - mail.protection.outlook.com
           - mx.microsoft
-      - name: Google Apps
+          - mail.protection.office365.us
+          - mail.eo.outlook.com
+      - condition: or
+        name: Google Apps
         type: word
         words:
           - aspmx2.googlemail.com
@@ -24,61 +28,76 @@ dns:
           - alt1.aspmx.l.google.com
           - alt2.aspmx.l.google.com
           - aspmx.l.google.com
-      - name: ProtonMail
+          - smtp.google.com
+      - condition: or
+        name: ProtonMail
         type: word
         words:
           - mail.protonmail.ch
           - mailsec.protonmail.ch
-      - name: Zoho Mail
+      - condition: or
+        name: Zoho Mail
         type: word
         words:
           - mx.zoho.eu
           - mx2.zoho.eu
           - mx3.zoho.eu
+          - mx.zoho.com
+          - mx2.zoho.com
+          - mx3.zoho.com
       - name: ForcePoint Email Security
         type: word
         words:
           - in.mailcontrol.com
-      - name: E-Zorg NL
+      - condition: or
+        name: E-Zorg NL
         type: word
         words:
           - spamfilter02.ezorg.nl
           - spamfilter01.ezorg.nl
           - spamfilter.ezorg.nl
           - spamfilter03.ezorg.nl
-      - name: Kerio Cloud EU
+      - condition: or
+        name: Kerio Cloud EU
         type: word
         words:
           - mx1.eu1.kerio.cloud
           - mx2.eu1.kerio.cloud
-      - name: Kerio Cloud US
+      - condition: or
+        name: Kerio Cloud US
         type: word
         words:
           - mx1.us1.kerio.cloud
           - mx2.us1.kerio.cloud
           - mx3.us1.kerio.cloud
-      - name: Proofpoint EU
+      - condition: or
+        name: Proofpoint EU
         type: word
         words:
           - mx1-eu1.ppe-hosted.com
           - mx2-eu1.ppe-hosted.com
-      - name: Proofpoint US
+      - condition: or
+        name: Proofpoint US
         type: word
         words:
           - mx1-us1.ppe-hosted.com
           - mx2-us1.ppe-hosted.com
-      - name: Mimecast
+      - condition: or
+        name: Mimecast
         type: word
         words:
           - mimecast.com
+          - mimecast.co.za
       - name: Cisco IronPort
         type: word
         words:
           - iphmx.com
-      - name: Trellix (FireEye)
+      - condition: or
+        name: Trellix (FireEye)
         type: word
         words:
           - fireeyecloud.com
+          - fireeyegov.com
       - name: Symantec MessageLabs
         type: word
         words:
@@ -96,6 +115,38 @@ dns:
         words:
           - emailsrvr.com
           # digest: 490a0046304402207f77075fdb2be2ac28a3217c8f2b522439c0eb2ddcbc800de7df163df61b59fc0220621eeebb779b4171af76f274e5542c523ecd160832398413f25fedd5a12d4885:922c64590222798bb761d5b6d8e72950
+      - name: Proofpoint Enterprise
+        type: word
+        words:
+          - pphosted.com
+      - name: Cloudflare Email Security
+        type: word
+        words:
+          - cf-emailsecurity.net
+      - condition: or
+        name: Barracuda Email Security
+        type: word
+        words:
+          - ess.uk.barracudanetworks.com
+          - ess.barracudanetworks.com
+      - name: Trend Micro Email Security
+        type: word
+        words:
+          - in.tmes.trendmicro.com
+      - condition: or
+        name: Mailgun
+        type: word
+        words:
+          - mxa.mailgun.org
+          - mxb.mailgun.org
+      - condition: or
+        # digest: 4b0a00483046022100febd953eaa6bf82cfb5a138e1b0b261e24d231800107689dc8c44c44c90fe527022100c647bb5d466c3c08bf923a3678ec29db5a96a38cc1126028537cdb786b09f4db:922c64590222798bb761d5b6d8e72950
+
+        name: GoDaddy Email
+        type: word
+        words:
+          - mailstore1.secureserver.net
+          - smtp.secureserver.net
     matchers-condition: or
     name: '{{FQDN}}'
     type: MX
