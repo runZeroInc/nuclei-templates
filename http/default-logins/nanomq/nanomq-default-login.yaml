@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:emqx:nanomq:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: service["mqtt_sessionPresent"] == 'true'
+    runzero-match: service["service.transport"] == "tcp" and service["protocol"] contains "mqtt"
     fofa-query: 'port="8081" && body="background-color: gray; color: white; padding: 7px"'
     max-request: 1
     product: nanomq
