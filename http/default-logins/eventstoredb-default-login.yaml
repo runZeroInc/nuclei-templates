@@ -18,7 +18,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:kurrent:eventstoredb:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches `es-tile\.png`})
+    runzero-match: any(each(service["http.bodies"]), {# matches `meta name=msapplication-TileImage content=es-tile\.png`})
     fofa-query: body="es-tile.png"
     max-request: 1
     product: eventstoredb
