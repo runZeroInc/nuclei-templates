@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:windmill:windmill:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "Windmill"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "Windmill"}) && any(each(service["http.bodies"]), {# matches "svelte-global-loader"})
     fofa-query: title="Windmill" || app="Windmill"
     max-request: 2
     product: windmill

@@ -18,7 +18,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "Loading Nightingale"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `aria-label="Loading Nightingale"`})
     fofa-query: body="Loading Nightingale"
     max-request: 1
     product: nightingale
