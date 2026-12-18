@@ -13,7 +13,7 @@ info:
     - https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
     - https://github.com/vatesfr/xen-orchestra/pull/10748
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Xen Orchestra"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Xen Orchestra$"})
     fofa-query: title="Xen Orchestra"
     max-request: 2
     product: xen_orchestra

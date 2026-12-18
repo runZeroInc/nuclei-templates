@@ -13,7 +13,7 @@ info:
   classification:
     cwe-id: CWE-1393
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "fmdApp"})
+    runzero-review: REJECT/2026-12-18/No live examples found, no concrete fingerprinting method determined.
     fofa-query: body="ng-app=\"fmdApp\""
     max-request: 2
     product: flask-monitoringdashboard
