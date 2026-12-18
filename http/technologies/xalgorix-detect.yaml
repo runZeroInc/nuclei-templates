@@ -1,7 +1,7 @@
 id: xalgorix-detect
 info:
   name: Xalgorix - Detect
-  author: rxerium
+  author: rxerium,shadowserver
   severity: info
   description: |
     Detected the Xalgorix autonomous AI penetration testing dashboard, a self-hosted Go + TypeScript platform that normally bound to loopback (127.0.0.1:9137) but was exposed when Docker published the port (also observed on 1337).
@@ -12,19 +12,20 @@ info:
     max-request: 1
     shodan-query: http.title:"Xalgorix"
     verified: true
-  tags: ai,detect,tech,xalgorix
+  tags: ai,ai-attack-framework,detect,tech,xalgorix
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-    host-redirects: true
-    max-redirects: 2
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - 'Xalgorix'
-      - type: status
-        status:
+          - Xalgorix
+      - status:
           - 200
-        # digest: 490a004630440220735137d5d48e4da995a330fe6ea457887c9558f60ace29ec507d552cbd9714f70220380faf0345bf58c0b7f298d442db94a8b27532b6c2f4bda0a2252c768723a297:922c64590222798bb761d5b6d8e72950
+        # digest: 490a0046304402200d63bb2c7508c2b4101b5262fc3c5b1969f4efa97f7cbd46cfd457077832d5bc022032b46ae71ce49cd0954d9152b39e300ede547844656af7d74330b012a706907e:922c64590222798bb761d5b6d8e72950
+
+        type: status
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

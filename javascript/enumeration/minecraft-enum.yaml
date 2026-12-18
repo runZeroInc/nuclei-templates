@@ -1,5 +1,4 @@
 id: minecraft-enum
-
 info:
   name: Minecraft - enum
   author: pussycat0x
@@ -9,15 +8,17 @@ info:
   reference:
     - https://github.com/sjhilt/Nmap-NSEs/blob/master/minecraft-info.nse
   metadata:
-    verified: true
     max-request: 1
+    product: minecraft
     shodan-query: product:"Minecraft"
-  tags: js,network,minecraft,enum,discovery
-
+    vendor: minecraft
+    verified: true
+  tags: discovery,enum,js,minecraft,network
 javascript:
-  - pre-condition: |
-      isPortOpen(Host,Port);
-  - code: |
+  - args:
+      Host: '{{Host}}'
+      Port: 25565
+    code: |
       let data = "fe01"
       let c = require("nuclei/net");
       let conn = c.Open('tcp', `${Host}:${Port}`);
@@ -33,19 +34,16 @@ javascript:
         const maxPlayers = cleanedResponse.slice(-3);
         Export("Version: ", version , " Description:", description ," Online Players:", onlinePlayers, " Maximum Players:", maxPlayers);
       }
-
-    args:
-      Host: "{{Host}}"
-      Port: 25565
-
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - "success == true"
-
     extractors:
-      - type: dsl
-        dsl:
+      - dsl:
           - response
+        # digest: 490a00463044022038717d179342cba5bbca3d263b2e0ec620f80ea411620c256a27a68399623dbd02204e622ee4bad88351dd8ec3bd04ec7790172a90ed90216f2794b36dd4a14bb5f9:922c64590222798bb761d5b6d8e72950
 
+        type: dsl
+    matchers:
+      - dsl:
+          - success == true
+        type: dsl
+    matchers-condition: and
+    pre-condition: |
+      isPortOpen(Host,Port);
