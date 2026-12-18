@@ -13,45 +13,39 @@ info:
     - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/DBInstanceDeletionProtection.html
   metadata:
     max-request: 2
-  tags: cloud,devops,aws,amazon,aurora,rds,aws-cloud-config
+  tags: amazon,aurora,aws,aws-cloud-config,cloud,devops,rds
 variables:
-  region: "ap-northeast-1"
-
+  region: ap-northeast-1
 flow: |
   code(1)
   for(let clustername of iterate(template.clusters)){
     set("cluster", clustername)
     code(2)
   }
-
-self-contained: true
 code:
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[]
+        name: clusters
+        type: json
     source: |
       aws rds describe-db-clusters --region $region --output json --query 'DBClusters[?Engine==`aurora-mysql` || Engine==`aurora-postgresql`].DBClusterIdentifier | []'
-
-    extractors:
-      - type: json
-        name: clusters
-        internal: true
-        json:
-          - '.[]'
-
   - engine:
       - sh
       - bash
-    source: |
-         aws rds describe-db-clusters --region $region --db-cluster-identifier $cluster--query 'DBClusters[*].DeletionProtection'
-
+    extractors:
+      - dsl:
+          - '"Deletion Protection safety feature is not enabled for " + cluster'
+          # digest: 4b0a00483046022100ad13315fdcd4bb8229e0b3dda8023c755286207b367aeb8668c0993f2e087a80022100b3a764e9663c05e2652d7a3c273ed2eba5e6bd72786eeac7cba9324f741545c7:922c64590222798bb761d5b6d8e72950
+        type: dsl
     matchers:
       - type: word
         words:
-          - 'false'
-
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Deletion Protection safety feature is not enabled for " + cluster'
-
+          - "false"
+    source: |
+      aws rds describe-db-clusters --region $region --db-cluster-identifier $cluster --query 'DBClusters[*].DeletionProtection'
+self-contained: true
