@@ -1,5 +1,4 @@
 id: adguard-installer
-
 info:
   name: AdGuard - Installation
   author: ritikchaddha
@@ -9,26 +8,34 @@ info:
   classification:
     cpe: cpe:2.3:a:adguard:adguard:*:*:*:*:*:*:*:*
   metadata:
-    verified: true
-    max-request: 1
-    vendor: adguard
-    product: adguard
     fofa-query: title="Setup AdGuard Home"
-  tags: adguard,misconfig,install,vuln
-
+    max-request: 2
+    product: adguard
+    vendor: adguard
+    verified: true
+  tags: adguard,install,misconfig,vuln
+flow: http(1) && http(2)
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install.html"
+  - matchers:
+      - condition: and
+        dsl:
+          - status_code == 200
+          - contains(body, "Setup AdGuard Home")
+        internal: true
+        type: dsl
+    raw:
+      - |
+        GET /install.html HTTP/1.1
+        Host: {{Hostname}}
+  - matchers:
+      - condition: and
+        # digest: 490a00463044022025d4b604c66bb7b511ce0e98a26db8c45353f2e96267f3298a4f1450b6afccba02205f6c7db532cf5df1d56c184a6522be2f7505e1a87e126fa62030f8d5b6b4b8c3:922c64590222798bb761d5b6d8e72950
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Setup AdGuard Home'
-
-      - type: status
-        status:
-          - 200
-
+        dsl:
+          - status_code == 200
+          - contains(body, "\"interfaces\"")
+        type: dsl
+    raw:
+      - |
+        GET /control/install/get_addresses HTTP/1.1
+        Host: {{Hostname}}
