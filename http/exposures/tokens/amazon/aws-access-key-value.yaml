@@ -1,21 +1,21 @@
 id: aws-access-key-value
-
 info:
   name: AWS Access Key ID Value
   author: Swissky
   severity: info
   metadata:
     max-request: 1
-  tags: exposure,token,aws,amazon,vuln
-
+    product: amazon_aws
+    vendor: amazon_aws_project
+  tags: amazon,aws,exposure,token,vuln
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    extractors:
-      - type: regex
-        part: body
+  - extractors:
+      - part: body
         regex:
-          - "\b(A3T[A-Z0-9]|AKIA|AGPA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}\b"
+          - \b(A3T[A-Z0-9]|AKIA|AGPA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}\b
+        # digest: 490a0046304402200a974ec818afd6c8a48a8e3150722c9b144d8167891f118ed48502a362ff6a830220428e3c11a37161493e506a073bf25a6ad337db2936c1f9b0b270e47413fd11ae:922c64590222798bb761d5b6d8e72950
 
+        type: regex
+    method: GET
+    path:
+      - '{{BaseURL}}'
