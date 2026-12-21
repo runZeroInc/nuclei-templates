@@ -9,7 +9,7 @@ info:
     - https://alist.nn.ci/
     - https://github.com/AlistGo/alist
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "AList V3"})
+    runzero-match: any(each(service["http.bodies"]), {# matches `content="AList V3"`})
     fofa-query: body="AList V3"
     google-query: '"AList V3" "window.ALIST"'
     max-request: 1
