@@ -1,5 +1,4 @@
 id: npm-accesstoken
-
 info:
   name: NPM Access Token (fine-grained)
   author: DhiyaneshDK
@@ -11,14 +10,14 @@ info:
     - https://github.blog/changelog/2022-12-06-limit-scope-of-npm-tokens-with-the-new-granular-access-tokens/
   metadata:
     verified: true
-  tags: keys,file,npm,token
+  tags: file,keys,npm,token
 file:
   - extensions:
       - all
-
     extractors:
-      - type: regex
-        part: body
+      - part: body
         regex:
-          - "\b(npm_[A-Za-z0-9]{36})\b"
+          - \b(npm_[A-Za-z0-9]{36})\b
+        # digest: 490a004630440220187df0f31abce5153d2eb28c215b61a043bf033b991ccdb46254546ded522b93022044d0bf26116591fc9cbcd0c85d128ddb9bb389daec04536bb846bace2f967eba:922c64590222798bb761d5b6d8e72950
 
+        type: regex
