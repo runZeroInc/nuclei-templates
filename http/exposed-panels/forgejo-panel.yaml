@@ -9,7 +9,7 @@ info:
     - https://forgejo.org/
     - https://codeberg.org/forgejo/forgejo
   metadata:
-    runzero-match: service["product"] contains "Jenkins:Jenkins"
+    runzero-match: service["product"] contains "Forgejo:Forgejo"
     fofa-query: body="Powered by Forgejo"
     google-query: '"Powered by Forgejo" "Sign in"'
     max-request: 1
