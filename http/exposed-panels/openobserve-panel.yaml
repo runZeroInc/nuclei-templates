@@ -9,7 +9,7 @@ info:
   reference:
     - https://github.com/openobserve/openobserve
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenObserve"})
+    runzero-match: service["product"] contains "OpenObserve:OpenObserve"
     verified: true
     max-request: 1
     shodan-query: http.title:"OpenObserve"
