@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:apache:activemq:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Apache ActiveMQ"})
+    runzero-match: service["product"] matches "(?i)ActiveMQ"
     max-request: 1
     vendor: apache
     product: activemq

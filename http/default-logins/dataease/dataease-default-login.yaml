@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:dataease_project:dataease:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "Dataease"})
+    runzero-match: service["product"] contains "DataEase:DataEase"
     max-request: 1
     product: dataease
     shodan-query: html:"Dataease"

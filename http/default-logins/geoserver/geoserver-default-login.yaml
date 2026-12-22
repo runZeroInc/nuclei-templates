@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:geoserver:geoserver:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: 'any(each(service["html.titles"]), {# matches "GeoServer: Welcome"})'
+    runzero-match: service["product"] contains "OSGeo:GeoServer"
     fofa-query: app="GeoServer"
     max-request: 2
     product: geoserver
