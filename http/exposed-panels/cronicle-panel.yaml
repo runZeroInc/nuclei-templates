@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/jhuckaby/Cronicle
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "A simple distributed task scheduler and runner\\."})
+    runzero-match: any(each(service["http.bodies"]), {# matches `content="A simple distributed task scheduler and runner\."`})
     fofa-query: body="A simple distributed task scheduler and runner."
     max-request: 1
     product: cronicle

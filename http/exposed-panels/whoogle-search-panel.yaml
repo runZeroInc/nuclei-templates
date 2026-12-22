@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/benbusby/whoogle-search
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Whoogle Search"})
+    runzero-match: any(each(service["html.titles"]), {# matches "^Whoogle Search$"})
     fofa-query: title="Whoogle Search"
     google-query: intitle:"Whoogle Search"
     max-request: 1
