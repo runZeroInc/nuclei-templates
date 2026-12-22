@@ -9,7 +9,7 @@ info:
     - https://github.com/SillyTavern/SillyTavern
     - https://docs.sillytavern.app/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)SillyTavern"})
+    http/cves/2026/CVE-2026-46372.yaml
     max-request: 1
     product: sillytavern
     shodan-query: 'http.title:"SillyTavern"'
