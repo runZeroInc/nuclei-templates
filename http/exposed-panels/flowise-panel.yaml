@@ -9,7 +9,7 @@ info:
     - https://github.com/FlowiseAI/Flowise
     - https://flowiseai.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Flowise - Build AI Agents, Visually"})
+    runzero-match: service["product"] contains "FlowiseAI:Flowise"
     max-request: 1
     product: flowise
     shodan-query: 'http.title:"Flowise - Build AI Agents, Visually"'
