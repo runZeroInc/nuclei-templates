@@ -1,5 +1,4 @@
 id: bitdefender-phish
-
 info:
   name: bitdefender phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://bitdefender.com
   metadata:
     max-request: 1
-  tags: phishing,bitdefender,osint,discovery
+  tags: bitdefender,discovery,osint,phishing
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - 'Bitdefender - Global Leader in Cybersecurity Software'
-
-      - type: status
-        status:
+          - Bitdefender - Global Leader in Cybersecurity Software
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4b0a00483046022100efd6d1ab02845afdc9ef19da577d13b65cdb9203e3f86472e5d27a9a7de3acce022100901d5573fedd2244fdedafc0ac3eeb26b9cd3ccb61add06e2be2816f655d5fb2:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"bitdefender.com")'
           - '!contains(host,"bitdefender.co.uk")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

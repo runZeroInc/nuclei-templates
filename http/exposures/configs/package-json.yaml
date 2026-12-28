@@ -12,24 +12,30 @@ info:
   classification:
     cwe-id:
       - CWE-552
+    cpe:
+      - cpe:2.3:a:npmjs:npm:*:*:*:*:*:*:*:*
   metadata:
     max-request: 2
+    product: npm
+    vendor: npmjs
     verified: true
   tags: config,exposure,node,npm,vuln
 http:
   - matchers:
-      - condition: and
-        type: word
-        words:
-          - name
-          - version
+      - condition: or
+        part: body
+        regex:
+          - '"(?:devD|peerD|optionalD|d)ependencies"\s*:\s*\{\s*"[^"]+"\s*:\s*"'
+          - '"scripts"\s*:\s*\{\s*"[^"]+"\s*:\s*"'
+          - '"lockfileVersion"\s*:\s*\d'
+        type: regex
       - part: header
         type: word
         words:
           - application/json
       - status:
           - 200
-        # digest: 4a0a0047304502210099470739b4b6f4cc3349c77e4a8fdf6102e9eb2d9613d4d92fd746aeba596349022046c364b344833125647f3f9e3fb81a1460274038d1b66fa18aaca6523149a86f:922c64590222798bb761d5b6d8e72950
+        # digest: 490a0046304402200d568d4f899e3bb98b944da09ae5a988e0da79d498ee780244ae74543d64262c0220320bdae4257dcf15b2d9c28079395ffdf9d28c89dd670ef2a71cea9816567928:922c64590222798bb761d5b6d8e72950
 
         type: status
     matchers-condition: and

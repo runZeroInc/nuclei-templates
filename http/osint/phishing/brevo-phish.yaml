@@ -1,5 +1,4 @@
 id: brevo-phish
-
 info:
   name: Brevo phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://brevo.com
   metadata:
     max-request: 1
-  tags: phishing,brevo,sendinblue,email,osint,discovery
+  tags: brevo,discovery,email,osint,phishing,sendinblue
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - '<title>Brevo | All-in-one Marketing &amp; Sales Platform'
-
-      - type: status
-        status:
+          - <title>Brevo | All-in-one Marketing &amp; Sales Platform
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4b0a00483046022100acf48ca99637f7f652f0ce0a152a5e965030d70aed8963f4586975ad867c8966022100d4e3733617d566c95dcfcddd21fbd874ffcd47779aecf11a55f0672bbe83b454:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"brevo.com")'
           - '!contains(host,"sendinblue.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

@@ -1,5 +1,4 @@
 id: rockstar-social-club-phish
-
 info:
   name: Rockstar Social Club phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://socialclub.rockstargames.com
   metadata:
     max-request: 1
-  tags: phishing,rockstar-social-club,osint,discovery
+  tags: discovery,osint,phishing,rockstar-social-club
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - "The official home of Rockstar Games"
-
-      - type: status
-        status:
+          - The official home of Rockstar Games
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4b0a00483046022100c0af45d883d42d63bd437f7acf651992f61dcc5b0ba09a913c6640be1367533e022100be7fabc01c33bca941984466c0926786ccefbe1cd432ff5e41ba232ea80ea636:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"socialclub.rockstargames.com")'
           - '!contains(host,"rockstargames.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

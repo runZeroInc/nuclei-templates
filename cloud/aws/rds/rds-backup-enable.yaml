@@ -13,45 +13,39 @@ info:
     - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
   metadata:
     max-request: 2
-  tags: cloud,devops,aws,amazon,rds,aws-cloud-config
+  tags: amazon,aws,aws-cloud-config,cloud,devops,rds
 variables:
-  region: "ap-northeast-1"
-
+  region: ap-northeast-1
 flow: |
   code(1)
   for(let DBInstances of iterate(template.instances)){
     set("db", DBInstances)
     code(2)
   }
-
-self-contained: true
 code:
   - engine:
       - sh
       - bash
+    extractors:
+      - internal: true
+        json:
+          - .[]
+        name: instances
+        type: json
     source: |
       aws rds describe-db-instances --region $region --output json --query 'DBInstances[*].DBInstanceIdentifier'
-
-    extractors:
-      - type: json
-        name: instances
-        internal: true
-        json:
-          - '.[]'
-
   - engine:
       - sh
       - bash
-    source: |
-         aws rds describe-db-instances --region $region --db-instance-identifier $db --query 'DBInstances[*].BackupRetentionPeriod'
-
-    matchers:
-      - type: word
-        words:
-          - '0'
-
     extractors:
-      - type: dsl
-        dsl:
+      - dsl:
           - '"Automated backups are not enabled for " + db + " RDS database instance"'
-
+          # digest: 490a0046304402202747d3472cc15d3b83d7a8fccfd954c9c53512d2195e85bcdfefbcf3a4228a6802205ffa348a1ce80edfaa98ab538652cc29c87ebab9bf8b449fc7e4a64b8407302b:922c64590222798bb761d5b6d8e72950
+        type: dsl
+    matchers:
+      - regex:
+          - \[\s*0\s*\]
+        type: regex
+    source: |
+      aws rds describe-db-instances --region $region --db-instance-identifier $db --query 'DBInstances[*].BackupRetentionPeriod' --output json
+self-contained: true

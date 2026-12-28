@@ -1,5 +1,4 @@
 id: kaspersky-phish
-
 info:
   name: kaspersky phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://kaspersky.co.uk
   metadata:
     max-request: 1
-  tags: phishing,kaspersky,osint,discovery
+  tags: discovery,kaspersky,osint,phishing
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - 'Kaspersky Cyber Security Solutions for Home and Business  | Kaspersky'
-
-      - type: status
-        status:
+          - Kaspersky Cyber Security Solutions for Home and Business  | Kaspersky
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4a0a0047304502201a0e3c4478d08c461e30cd1f1110be75970ebc81665499ed57c78c8ca5a3e24a022100d53e8c63158dc660cb67401a84f3f6e58f008c9fa8620030fe3199fed21b1e1e:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"kaspersky.co.uk")'
           - '!contains(host,"kaspersky.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

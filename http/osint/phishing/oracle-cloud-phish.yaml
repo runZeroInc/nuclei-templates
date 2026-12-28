@@ -1,5 +1,4 @@
 id: oracle-cloud-phish
-
 info:
   name: Oracle Cloud phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://oracle.com/cloud
   metadata:
     max-request: 1
-  tags: phishing,oracle-cloud,cloud,osint,discovery
+  tags: cloud,discovery,oracle-cloud,osint,phishing
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - "fw_error_www"
-
-      - type: status
-        status:
+          - fw_error_www
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4a0a00473045022021f492e18ef9cd02c2299d0f31dd070b66194c4d92afb4a20b762e5f9f3834c7022100b3db187c4b095b47d8e825f391cde1fe047e1914d2cb143c2cc1fb41647557d5:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"oracle.com")'
           - '!contains(host,"oraclecloud.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

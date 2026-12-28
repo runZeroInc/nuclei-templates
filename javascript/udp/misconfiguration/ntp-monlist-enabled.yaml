@@ -21,12 +21,14 @@ info:
     verified: true
   tags: intrusive,js,misconfig,network,ntp,udp,vuln
 javascript:
-  - pre-condition: |
-      isUDPPortOpen(Host,Port);
+  - args:
+      Host: '{{Host}}'
+      Port: 123
     code: |
       let c = require("nuclei/net");
       let b = require("nuclei/bytes");
       let conn = c.Open('udp', `${Host}:${Port}`);
+      conn.SetTimeout(5);
       conn.SendHex("1700032a" + "00".repeat(36));
       let resp = conn.Recv(4096);
       if (!resp || resp.length === 0) {
@@ -61,17 +63,17 @@ javascript:
           ips.length > 0 ? ips.join(",") : "monlist-enabled";
         }
       }
-    args:
-      Host: "{{Host}}"
-      Port: 123
-    matchers:
-      - type: dsl
-        dsl:
-          - "success == true"
-          - "len(response) > 0"
-        condition: and
     extractors:
-      - type: dsl
-        dsl:
+      - dsl:
           - response
-        # digest: 4b0a00483046022100b97485e9a100c7f8eaa43b0f2b860efe72e5fe630e08a5cb819dce462889948b022100f96af76ce75d5cccd5fa8cec44b509eecb19795f5bfa5167f258d250e9e8a92d:922c64590222798bb761d5b6d8e72950
+        # digest: 4a0a00473045022100f0a303c8c00de51432015a7b2e7c90a15c1e9fd07e46fdd09fcd6891a16b02d702204d8da3f188a6cd149047998d7a031eaac163f50179a073d09a19973a5e4236a7:922c64590222798bb761d5b6d8e72950
+
+        type: dsl
+    matchers:
+      - condition: and
+        dsl:
+          - success == true
+          - len(response) > 0
+        type: dsl
+    pre-condition: |
+      isUDPPortOpen(Host,Port);
