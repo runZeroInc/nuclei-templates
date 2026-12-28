@@ -9,7 +9,7 @@ info:
     - https://github.com/doccano/doccano
     - https://doccano.github.io/doccano/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)doccano"})
+    runzero-match: service["product"] contains "doccano:doccano"
     fofa-query: title="doccano"
     max-request: 3
     product: doccano

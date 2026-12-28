@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.webex.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Cisco Webex Meetings"})
+    runzero-match: service["product"] contains "Cisco:Webex Meetings"
     verified: true
     max-request: 1
     vendor: cisco

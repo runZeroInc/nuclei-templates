@@ -7,7 +7,7 @@ info:
   description: |
     RStudio Sign In panel was detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)RStudio Sign In"})
+    runzero-match: service["product"] contains "RStudio:Connect"
     max-request: 1
     shodan-query: title:"RStudio Sign In"
   tags: rstudio,login,panel,discovery

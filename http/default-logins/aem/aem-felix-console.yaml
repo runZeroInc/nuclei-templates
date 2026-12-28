@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:adobe:experience_manager_cloud_service:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "AEM Sign In"})
+    runzero-match: service["product"] contains "Adobe:Experience Manager"
     max-request: 2
     product: experience_manager_cloud_service
     shodan-query:

@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:zblogcn:zblogphp:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)zblog"})
+    runzero-match: service["product"] contains "Z-Blog:Z-BlogPHP"
     fofa-query: title=zblog
     google-query: intitle:zblog
     max-request: 1

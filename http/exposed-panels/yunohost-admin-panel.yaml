@@ -10,7 +10,7 @@ info:
     - https://yunohost.org/
     - https://github.com/YunoHost/yunohost
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)YunoHost Admin"})
+    runzero-match: service["product"] contains "YunoHost:YunoHost"
     verified: true
     max-request: 1
     fofa-query: title="YunoHost Admin"

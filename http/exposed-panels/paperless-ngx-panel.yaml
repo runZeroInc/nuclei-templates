@@ -9,7 +9,7 @@ info:
     - https://github.com/paperless-ngx/paperless-ngx
     - https://docs.paperless-ngx.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Paperless-ngx"})
+    runzero-match: service["product"] contains "Paperless-ngx:Paperless-ngx"
     fofa-query: title="Paperless-ngx"
     max-request: 1
     product: paperless-ngx

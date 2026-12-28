@@ -11,7 +11,7 @@ info:
     cwe-id:
       - CWE-78
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)NetMizer"})
+    runzero-match: service["product"] contains "NetMizer:NetMizer"
     fofa-query: title="NetMizer 日志管理系统"
     max-request: 1
     shodan-query: title:"NetMizer"

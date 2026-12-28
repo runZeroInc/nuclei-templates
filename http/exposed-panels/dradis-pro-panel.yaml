@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:dradisframework:dradis:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Dradis Professional Edition"})
+    runzero-match: service["product"] contains "Security Roots:Dradis Professional Edition"
     max-request: 1
     product: dradis
     shodan-query: title:"Dradis Professional Edition"

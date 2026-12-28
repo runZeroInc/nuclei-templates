@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:wazuh:wazuh:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Wazuh"})
+    runzero-match: service["product"] contains "Wazuh:Wazuh"
     max-request: 7
     product: wazuh
     shodan-query: title:"Wazuh"

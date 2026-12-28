@@ -10,7 +10,7 @@ info:
     - https://github.com/magicbug/Cloudlog
     - https://lab.uberspace.de/guide_cloudlog/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Login - Cloudlog"})
+    runzero-match: service["product"] contains "Cloudlog:Cloudlog"
     verified: true
     max-request: 1
     fofa-query: title="Login - Cloudlog"

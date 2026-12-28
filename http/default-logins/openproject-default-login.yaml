@@ -10,7 +10,7 @@ info:
     - https://www.openproject.org/docs/api/introduction/
     - https://github.com/opf/openproject
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenProject"})
+    runzero-match: service["product"] contains "OpenProject:OpenProject"
     fofa-query: app="OpenProject"
     max-request: 3
     shodan-query: http.title:"OpenProject"

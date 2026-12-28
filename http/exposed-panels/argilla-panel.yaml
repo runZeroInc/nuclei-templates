@@ -10,7 +10,7 @@ info:
     - https://github.com/argilla-io/argilla
     - https://argilla.io
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Argilla"})
+    runzero-match: service["product"] contains "Argilla:Argilla"
     max-request: 1
     product: Argilla
     shodan-query: 'http.title:"Argilla"'

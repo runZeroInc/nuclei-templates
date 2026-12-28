@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:jamf:jamf:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Jamf Pro"})
+    runzero-match: service["product"] contains "Jamf:Jamf Pro"
     max-request: 1
     product: jamf
     shodan-query: title:"Jamf Pro"

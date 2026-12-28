@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/openbao/openbao
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenBao"})
+    runzero-match: service["product"] contains "OpenBao:OpenBao"
     fofa-query: title="OpenBao"
     max-request: 1
     shodan-query: http.title:"OpenBao"

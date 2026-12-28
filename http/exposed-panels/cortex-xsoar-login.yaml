@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:paloaltonetworks:cortex_xsoar:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)cortex xsoar"})
+    runzero-match: service["product"] contains "Palo Alto Networks:Cortex XSOAR"
     fofa-query: title="cortex xsoar"
     google-query: intitle:"cortex xsoar"
     max-request: 1

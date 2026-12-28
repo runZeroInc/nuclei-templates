@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)nginx ui"})
+    runzero-match: service["product"] contains "Nginx UI:Nginx UI"
     verified: true
     max-request: 1
     vendor: f5

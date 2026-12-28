@@ -9,7 +9,7 @@ info:
   reference:
     - https://icehrm.com
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Ice Hrm Login"})
+    runzero-match: service["product"] contains "IceHrm:IceHrm"
     verified: true
     max-request: 1
     shodan-query: http.title:"Ice Hrm Login"

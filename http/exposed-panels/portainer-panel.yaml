@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:portainer:portainer:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)portainer"})
+    runzero-match: service["product"] contains "Portainer:Portainer"
     fofa-query: title="portainer"
     google-query: intitle:"portainer"
     max-request: 2

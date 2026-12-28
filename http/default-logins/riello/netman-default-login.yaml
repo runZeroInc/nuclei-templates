@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:o:riello-ups:netman_204_firmware:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Netman"})
+    runzero-match: service["product"] contains "Riello UPS:NetMan 204"
     censys-query: services.http.response.body:"Netman204"
     max-request: 1
     product: netman_204_firmware

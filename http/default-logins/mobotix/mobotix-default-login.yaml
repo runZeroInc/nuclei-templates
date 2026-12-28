@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-798
     cpe: cpe:2.3:h:mobotix:s14:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Mobotix"})
+    runzero-match: service["product"] contains "MOBOTIX:IP Camera"
     max-request: 2
     product: s14
     shodan-query: title:"Mobotix"

@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:osnexus:quantastor:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OSNEXUS QuantaStor Manager"})
+    runzero-match: service["product"] contains "OSNEXUS:QuantaStor"
     max-request: 1
     product: quantastor
     shodan-query: http.title:"OSNEXUS QuantaStor Manager"

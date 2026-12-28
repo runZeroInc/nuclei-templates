@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:passbolt:passbolt_api:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Passbolt \\| Open source password manager for teams"})
+    runzero-match: service["product"] contains "Passbolt:Passbolt"
     verified: true
     max-request: 1
     vendor: passbolt

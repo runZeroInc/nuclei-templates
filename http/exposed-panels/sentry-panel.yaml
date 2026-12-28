@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:sentry:sentry:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login \\| sentry"})
+    runzero-match: service["product"] contains "Functional Software:Sentry"
     fofa-query: title="login | sentry"
     google-query: intitle:"login | sentry"
     max-request: 1

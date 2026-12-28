@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:netbox:netbox:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "NetBox"})
+    runzero-match: service["product"] contains "NetBox:NetBox"
     fofa-query: title="NetBox"
     max-request: 1
     product: netbox

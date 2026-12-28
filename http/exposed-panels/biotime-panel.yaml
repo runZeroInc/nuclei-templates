@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:zkteco:biotime:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)BioTime"})
+    runzero-match: service["product"] contains "ZKTeco:BioTime"
     max-request: 2
     product: biotime
     shodan-query: http.title:"BioTime"

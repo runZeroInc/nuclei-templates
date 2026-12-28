@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:progress:whatsup_gold:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)WhatsUp Gold"})
+    runzero-match: service["product"] contains "Progress:WhatsUp Gold"
     verified: true
     max-request: 2
     vendor: progress

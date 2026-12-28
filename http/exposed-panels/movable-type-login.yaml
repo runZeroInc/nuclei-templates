@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)サインイン \\| movable type pro"})
+    runzero-match: service["product"] contains "Six Apart:Movable Type"
     fofa-query: title="サインイン | movable type pro"
     google-query: intitle:"サインイン | movable type pro"
     max-request: 2

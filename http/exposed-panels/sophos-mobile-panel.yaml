@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:sophos:mobile:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)sophos mobile"}) || service["favicon.ico.image.mmh3"] == "-1274798165"
+    runzero-match: service["product"] contains "Sophos:Mobile" || service["favicon.ico.image.mmh3"] == "-1274798165"
     fofa-query:
       - icon_hash=-1274798165
       - title="sophos mobile"

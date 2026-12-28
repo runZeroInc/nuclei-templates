@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/AstrBotDevs/AstrBot
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)AstrBot"})
+    runzero-match: service["product"] contains "AstrBot:AstrBot"
     fofa-query: title="AstrBot"
     google-query: intitle:"AstrBot"
     max-request: 1

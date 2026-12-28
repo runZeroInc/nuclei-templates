@@ -7,7 +7,7 @@ info:
   reference:
     - https://www.kaeser.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SIGMA AIR MANAGER"})
+    runzero-match: service["product"] contains "Kaeser:Sigma Air Manager"
     shodan-query: http.title:"SIGMA AIR MANAGER"
     verified: true
   tags: detect,discovery,kaeser,login,panel

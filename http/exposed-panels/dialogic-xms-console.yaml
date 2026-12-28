@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:dialogic:powermedia_xms:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Dialogic XMS Admin Console"})
+    runzero-match: service["product"] contains "Dialogic:PowerMedia XMS"
     verified: true
     max-request: 1
     vendor: dialogic

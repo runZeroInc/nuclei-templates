@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:minio:console:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)MinIO Console"})
+    runzero-match: service["product"] contains "MinIO:Console"
     fofa-query: app="MinIO-Console"
     max-request: 1
     product: console

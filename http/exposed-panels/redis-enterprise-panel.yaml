@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:redis:redis_enterprise:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Enterprise-Class Redis for Developers"})
+    runzero-match: service["product"] contains "Redis:Redis Enterprise"
     verified: true
     max-request: 1
     vendor: redis

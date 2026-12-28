@@ -7,7 +7,7 @@ info:
   description: |
     Hookbot panel were detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)hookbot"})
+    runzero-match: service["product"] contains "Hookbot:Hookbot"
     verified: true
     max-request: 1
     shodan-query: title:"hookbot"

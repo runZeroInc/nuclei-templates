@@ -12,7 +12,7 @@ info:
     cvss-score: 10
     cwe-id: CWE-89
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)DuomiCMS"})
+    runzero-match: service["product"] contains "DuomiCMS:DuomiCMS"
     verified: true
     max-request: 1
     shodan-query: title:"DuomiCMS"

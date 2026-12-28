@@ -9,7 +9,7 @@ info:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)PGP Global Directory"})
+    runzero-match: service["product"] contains "Symantec:PGP Global Directory"
     max-request: 1
     shodan-query: http.title:"PGP Global Directory"
   tags: symantec,panel,discovery

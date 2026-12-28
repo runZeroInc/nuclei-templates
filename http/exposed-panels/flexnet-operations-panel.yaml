@@ -9,7 +9,7 @@ info:
     - https://resources.flexera.com/web/media/documents/Datasheet-FNO-Overview.pdf
     - https://www.flexera.com
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)FlexNet Login"})
+    runzero-match: service["product"] contains "Flexera:FlexNet Operations"
     max-request: 1
     shodan-query: http.title:"FlexNet Login"
     verified: true

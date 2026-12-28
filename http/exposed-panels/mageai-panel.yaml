@@ -9,7 +9,7 @@ info:
     - https://github.com/mage-ai/mage-ai
     - https://docs.mage.ai/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Mage"})
+    runzero-match: service["product"] contains "Mage:Mage"
     fofa-query: title="Mage"
     max-request: 2
     product: mage-ai

@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:azkaban_project:azkaban:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Azkaban Web Client"})
+    runzero-match: service["product"] contains "Azkaban:Azkaban"
     max-request: 1
     product: azkaban
     shodan-query: http.title:"Azkaban Web Client"

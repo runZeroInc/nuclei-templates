@@ -9,7 +9,7 @@ info:
   classification:
     cpe: cpe:2.3:a:appspace:appspace:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)appspace"})
+    runzero-match: service["product"] contains "Appspace:Appspace"
     fofa-query: title="appspace"
     google-query: intitle:"appspace"
     max-request: 3

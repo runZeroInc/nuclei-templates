@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:pivotal_software:concourse:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Concourse"})
+    runzero-match: service["product"] contains "Pivotal:Concourse"
     max-request: 1
     product: concourse
     shodan-query: title:"Concourse"

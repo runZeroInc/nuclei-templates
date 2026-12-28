@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:oracle:peoplesoft_enterprise_peopletools:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Oracle PeopleSoft Sign-in"})
+    runzero-match: service["product"] contains "Oracle:PeopleSoft"
     max-request: 200
     product: peoplesoft_enterprise_peopletools
     shodan-query: title:"Oracle PeopleSoft Sign-in"

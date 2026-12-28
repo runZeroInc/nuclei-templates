@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:a:spotweb_project:spotweb:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)spotweb - overview"})
+    runzero-match: service["product"] contains "Spotweb:Spotweb"
     fofa-query: title="spotweb - overview"
     google-query: intitle:"spotweb - overview"
     max-request: 1

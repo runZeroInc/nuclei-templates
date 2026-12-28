@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:ibm:security_access_manager:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)IBM Security Access Manager"})
+    runzero-match: service["product"] contains "IBM:Security Access Manager"
     max-request: 1
     product: security_access_manager
     shodan-query: http.title:"IBM Security Access Manager"

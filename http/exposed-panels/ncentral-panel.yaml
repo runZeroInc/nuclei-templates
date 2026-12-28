@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:n-able:n-central:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)N-central Login"})
+    runzero-match: service["product"] contains "N-able:N-central"
     fofa-query:
       - title="N-central Login"
       - icon_hash="1519363246"

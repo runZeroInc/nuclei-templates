@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:vmware:cloud_director:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)welcome to vmware cloud director"})
+    runzero-match: service["product"] contains "VMware:Cloud Director"
     fofa-query: title="welcome to vmware cloud director"
     google-query: intitle:"welcome to vmware cloud director"
     max-request: 1

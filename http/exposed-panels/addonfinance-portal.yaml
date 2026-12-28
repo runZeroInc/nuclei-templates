@@ -6,7 +6,7 @@ info:
   severity: info
   description: AddOnFinance Portal Panel was detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)AddOnFinancePortal"})
+    runzero-match: service["product"] contains "AddOnFinance:AddOnFinance Portal"
     verified: "true"
     max-request: 1
     shodan-query: title:"AddOnFinancePortal"

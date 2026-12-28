@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:redhat:jboss_soa_platform:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)welcome to the jboss soa platform"})
+    runzero-match: service["product"] contains "Red Hat:JBoss SOA Platform"
     fofa-query: title="welcome to the jboss soa platform"
     google-query: intitle:"welcome to the jboss soa platform"
     max-request: 1

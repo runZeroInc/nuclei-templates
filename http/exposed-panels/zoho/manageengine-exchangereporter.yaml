@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:zohocorp:manageengine_exchange_reporter_plus:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ManageEngine - Exchange Reporter Plus"}) || service["favicon.ico.image.mmh3"] == "230963457"
+    runzero-match: service["product"] contains "ManageEngine:Exchange Reporter Plus" || service["favicon.ico.image.mmh3"] == "230963457"
     fofa-query:
       - title="ManageEngine - Exchange Reporter Plus"
       - icon_hash="230963457"

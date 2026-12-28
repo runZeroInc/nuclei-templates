@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.chirpstack.io/docs/chirpstack/use/login.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ChirpStack LoRaWAN"})
+    runzero-match: service["product"] contains "ChirpStack:ChirpStack"
     verified: true
     max-request: 1
     shodan-query: http.title:"ChirpStack LoRaWAN"

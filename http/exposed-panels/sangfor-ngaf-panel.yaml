@@ -10,7 +10,7 @@ info:
   reference:
     - https://www.sangfor.com/en/product/network-security/next-gen-application-firewall
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SANGFOR \\| NGAF"})
+    runzero-match: service["product"] contains "Sangfor:NGAF"
     max-request: 1
     shodan-query: http.title:"SANGFOR | NGAF"
   tags: detect,firewall,ngaf,panel,sangfor,vpn

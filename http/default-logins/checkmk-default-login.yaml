@@ -17,7 +17,7 @@ info:
     cvss-score: 9.1
     cwe-id: CWE-798
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Check_MK"})
+    runzero-match: service["product"] contains "Checkmk:Checkmk"
     max-request: 2
     shodan-query: http.title:"Check_MK"
     verified: true

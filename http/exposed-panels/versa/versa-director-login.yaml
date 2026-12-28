@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:versa-networks:versa_director:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Versa Director"})
+    runzero-match: service["product"] contains "Versa Networks:Versa Director"
     fofa-query:
       - title="Versa Director"
       - 'Set-Cookie: VD-CSRF-TOKEN'

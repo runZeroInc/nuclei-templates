@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:h:extremenetworks:aerohive_netconfig:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Aerohive NetConfig UI"})
+    runzero-match: service["product"] contains "Extreme Networks:NetConfig UI"
     max-request: 1
     product: aerohive_netconfig
     shodan-query: http.title:"Aerohive NetConfig UI"

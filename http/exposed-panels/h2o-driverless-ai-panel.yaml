@@ -9,7 +9,7 @@ info:
     - https://h2o.ai/platform/ai-cloud/make/driverless-ai/
     - https://docs.h2o.ai/driverless-ai/latest-stable/docs/userguide/index.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "H2O\\.ai - Login"})
+    runzero-match: service["product"] contains "H2O.ai:Driverless AI"
     max-request: 1
     product: driverless-ai
     shodan-query: 'http.title:"H2O.ai - Login"'

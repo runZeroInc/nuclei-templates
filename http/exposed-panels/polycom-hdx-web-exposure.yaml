@@ -13,7 +13,7 @@ info:
     cvss-score: 6.5
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Polycom HDX"})
+    runzero-match: service["product"] contains "Polycom:HDX"
     fofa-query: title="Polycom" && body="HDX"
     max-request: 1
     shodan-query: http.title:"Polycom HDX"

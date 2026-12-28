@@ -5,7 +5,7 @@ info:
   severity: info
   description: WS_FTP Ad Hoc panel was detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ad hoc transfer"}) || any(each(service["html.titles"]), {# matches "(?i)ws_ftp server web transfer"})
+    runzero-match: service["product"] contains "Progress:WS_FTP Server"
     censys-query: services.http.request.uri="*/thinclient/wtm/public/index.html"
     fofa-query:
       - title="ws_ftp server web transfer"

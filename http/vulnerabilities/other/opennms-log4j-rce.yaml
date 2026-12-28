@@ -17,7 +17,7 @@ info:
     cwe-id: CWE-77
     cpe: cpe:2.3:a:opennms:horizon:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "OpenNMS Web Console"})
+    runzero-match: service["product"] contains "OpenNMS:OpenNMS"
     max-request: 1
     product: horizon
     shodan-query: title:"OpenNMS Web Console"

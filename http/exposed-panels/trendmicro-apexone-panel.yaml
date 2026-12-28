@@ -7,7 +7,7 @@ info:
   classification:
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)officescan"})
+    runzero-match: service["product"] contains "Trend Micro:OfficeScan"
     max-request: 1
     shodan-query: http.title:"officescan"
     verified: true

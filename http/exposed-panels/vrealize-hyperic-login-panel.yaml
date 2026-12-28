@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:vmware:hyperic_hq:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Sign In - Hyperic"})
+    runzero-match: service["product"] contains "VMware:Hyperic"
     max-request: 1
     product: hyperic_hq
     shodan-query: http.title:"Sign In - Hyperic"

@@ -7,7 +7,7 @@ info:
   classification:
     cwe-id: CWE-798
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)druid monitor"})
+    runzero-match: service["product"] contains "Alibaba:Druid"
     fofa-query: title="druid monitor"
     max-request: 2
   tags: alibaba,default-login,druid,vuln

@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:adminer:adminer:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login - adminer"})
+    runzero-match: service["product"] contains "Adminer:Adminer"
     fofa-query:
       - title="login - adminer"
       - app="adminer" && body="4.7.8"

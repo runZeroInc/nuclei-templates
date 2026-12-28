@@ -12,7 +12,7 @@ info:
     verified: true
     max-request: 1
     shodan-query: title:"Tiny File Manager"
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Tiny File Manager"})
+    runzero-match: service["product"] contains "Tiny File Manager:Tiny File Manager"
     zoomeye-query: app="Tiny File Manager"
   tags: panel,filemanager,login,detect,discovery
 

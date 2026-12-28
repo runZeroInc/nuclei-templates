@@ -14,7 +14,7 @@ info:
   classification:
     cwe-id: CWE-1392
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^TSP100III Network Utility$"})
+    runzero-match: service["product"] contains "Star Micronics:TSP100III"
     product: tsp100iii
     vendor: starmicronics
   tags: default-login,printer,star,starmicronics,tsp100iii

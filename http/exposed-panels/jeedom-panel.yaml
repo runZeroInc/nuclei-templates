@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:jeedom:jeedom:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)jeedom"})
+    runzero-match: service["product"] contains "Jeedom:Jeedom"
     fofa-query: title="jeedom"
     google-query: intitle:"jeedom"
     max-request: 1

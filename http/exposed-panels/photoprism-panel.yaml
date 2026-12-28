@@ -9,7 +9,7 @@ info:
   reference:
     - https://docs.photoprism.app/getting-started/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)PhotoPrism"})
+    runzero-match: service["product"] contains "PhotoPrism:PhotoPrism"
     verified: true
     max-request: 1
     shodan-query: title:"PhotoPrism"

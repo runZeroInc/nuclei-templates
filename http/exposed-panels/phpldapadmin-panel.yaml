@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:phpldapadmin_project:phpldapadmin:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)phpLDAPadmin"})
+    runzero-match: service["product"] contains "phpLDAPadmin Project:phpLDAPadmin"
     verified: true
     max-request: 3
     vendor: phpldapadmin_project

@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:datahub_project:datahub:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "DataHub"})
+    runzero-match: service["product"] contains "DataHub:DataHub"
     max-request: 1
     product: datahub
     shodan-query: http.title:"DataHub"

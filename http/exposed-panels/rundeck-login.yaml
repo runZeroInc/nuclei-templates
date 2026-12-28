@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:pagerduty:rundeck:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Rundeck"})
+    runzero-match: service["product"] contains "Rundeck:Rundeck"
     max-request: 1
     product: rundeck
     shodan-query: title:"Rundeck"

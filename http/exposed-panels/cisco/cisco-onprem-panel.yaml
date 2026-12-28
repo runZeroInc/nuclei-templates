@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:cisco:smart_software_manager_on-prem:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)on-prem license workspace"})
+    runzero-match: service["product"] contains "Cisco:Smart Software Manager On-Prem"
     fofa-query:
       - title="On-Prem License Workspace"
       - title="on-prem license workspace"

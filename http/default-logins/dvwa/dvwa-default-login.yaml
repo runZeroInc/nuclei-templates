@@ -9,7 +9,7 @@ info:
   classification:
     cwe-id: CWE-798
   metadata:
-    runzero-match: 'any(each(service["html.titles"]), {# matches "Login :: Damn Vulnerable Web Application"})'
+    runzero-match: 'service["product"] contains "DVWA:Damn Vulnerable Web Application"'
     max-request: 2
   tags: default-login,dvwa,vuln
 http:

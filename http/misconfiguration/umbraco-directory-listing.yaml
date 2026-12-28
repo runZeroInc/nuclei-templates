@@ -13,7 +13,7 @@ info:
     cvss-score: 5.3
     cwe-id: CWE-548
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Umbraco"})
+    runzero-match: service["product"] contains "Umbraco:Umbraco CMS"
     max-request: 2
     verified: true
     shodan-query: http.html:"umbraco"

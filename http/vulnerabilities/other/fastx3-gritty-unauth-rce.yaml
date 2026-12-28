@@ -14,7 +14,7 @@ info:
     - https://fastx32shell.com
     - https://github.com/cloudcmd/gritty
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "FastX"})
+    runzero-match: service["product"] contains "StarNet:FastX"
     fofa-query: title="FastX"
     max-request: 3
     product: fastx

@@ -10,7 +10,7 @@ info:
     - https://github.com/LimeSurvey/LimeSurvey/blob/master/application/config/config-defaults.php
     - https://www.limesurvey.org/manual/Optional_settings
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)LimeSurvey"})
+    runzero-match: service["product"] contains "LimeSurvey:LimeSurvey"
     verified: true
     max-request: 2
     vendor: limesurvey

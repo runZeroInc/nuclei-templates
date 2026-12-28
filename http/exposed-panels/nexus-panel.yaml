@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.sonatype.com/products/sonatype-nexus-repository
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Sonatype Nexus Repository"})
+    runzero-match: service["product"] contains "Apache:Nexus Repository Manager"
     verified: true
     max-request: 1
     shodan-query: http.title:"Sonatype Nexus Repository"

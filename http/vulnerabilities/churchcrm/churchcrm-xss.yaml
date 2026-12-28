@@ -15,7 +15,7 @@ info:
     epss-score: 0.07062
     epss-percentile: 0.94141
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ChurchCRM"})
+    runzero-match: service["product"] contains "ChurchCRM:ChurchCRM"
     fofa-query: app="ChurchCRM"
     max-request: 1
     product: churchcrm

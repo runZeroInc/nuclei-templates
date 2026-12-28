@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:smartertools:smartermail:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)SmarterMail"})
+    runzero-match: service["product"] contains "SmarterTools:SmarterMail"
     max-request: 1
     shodan-query: http.title:"SmarterMail"
     product: smartermail

@@ -9,7 +9,7 @@ info:
   reference:
     - https://bluemind.net/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Welcome to BlueMind"})
+    runzero-match: service["product"] contains "BlueMind:BlueMind"
     verified: true
     max-request: 1
     shodan-query: http.title:"Welcome to BlueMind"

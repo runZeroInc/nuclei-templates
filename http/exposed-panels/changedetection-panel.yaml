@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:changedetection:changedetection:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Change Detection"})
+    runzero-match: service["product"] contains "changedetection.io:changedetection.io"
     verified: true
     max-request: 1
     vendor: changedetection

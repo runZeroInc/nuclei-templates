@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:apache:kafka:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)kafka consumer offset monitor"}) || any(each(service["html.titles"]), {# matches "(?i)kafka center"})
+    runzero-match: service["product"] contains "Quantifind:KafkaOffsetMonitor" || service["product"] contains "Kafka Center:Kafka Center"
     fofa-query:
       - title="kafka center"
       - title="kafka consumer offset monitor"

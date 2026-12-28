@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:elastic:kibana:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)kibana"})
+    runzero-match: service["product"] contains "Elastic:Kibana"
     fofa-query: title="kibana"
     google-query: intitle:"kibana"
     max-request: 3

@@ -11,7 +11,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)oracle business intelligence sign in"})
+    runzero-match: service["product"] contains "Oracle:Business Intelligence"
     max-request: 1
   tags: default-login,oracle,vuln
 http:

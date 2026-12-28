@@ -9,7 +9,7 @@ info:
   reference:
     - https://docs.gitness.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Gitness"})
+    runzero-match: service["product"] contains "Harness:Gitness"
     max-request: 2
     verified: true
     shodan-query: title:"Gitness"

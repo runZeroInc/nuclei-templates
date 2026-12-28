@@ -10,7 +10,7 @@ info:
     - https://www.opensignlabs.com/
     - https://github.com/OpenSignLabs/OpenSign
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)opensign"})
+    runzero-match: service["product"] contains "OpenSign:OpenSign"
     max-request: 2
     verified: true
     shodan-query: http.title:"opensign"

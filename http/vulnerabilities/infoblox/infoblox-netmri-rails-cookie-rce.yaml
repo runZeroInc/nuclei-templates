@@ -16,7 +16,7 @@ info:
   classification:
     cwe-id: CWE-502
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "netmri"})
+    runzero-match: service["product"] contains "Infoblox:NetMRI"
     verified: true
     max-request: 1
     vendor: infoblox

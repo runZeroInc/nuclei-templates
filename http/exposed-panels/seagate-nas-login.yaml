@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:o:seagate:nas_os:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)seagate nas - seagate"})
+    runzero-match: service["product"] contains "Seagate:NAS OS"
     fofa-query: title="seagate nas - seagate"
     google-query: intitle:"seagate nas - seagate"
     max-request: 1

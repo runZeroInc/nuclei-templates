@@ -7,7 +7,7 @@ info:
   description: |
     Mystic Stealer panel were detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Mystic Stealer"})
+    runzero-match: service["product"] contains "Mystic Stealer:Mystic Stealer"
     verified: "true"
     max-request: 1
     shodan-query: http.title:"Mystic Stealer"

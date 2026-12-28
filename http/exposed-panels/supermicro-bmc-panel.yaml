@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:h:supermicro:x11ssv-m4f:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Supermicro BMC Login"})
+    runzero-match: service["product"] contains "Super Micro:IPMI"
     google-query: intitle:"Supermicro BMC Login"
     max-request: 1
     product: x11ssv-m4f

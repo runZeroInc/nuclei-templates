@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.tixeo.com/en/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)tixeo"})
+    runzero-match: service["product"] contains "Tixeo:Tixeo"
     verified: true
     max-request: 3
     shodan-query: "http.title:\"tixeo\""

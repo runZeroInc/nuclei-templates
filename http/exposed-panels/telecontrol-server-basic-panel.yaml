@@ -9,7 +9,7 @@ info:
   reference:
     - https://sieportal.siemens.com/en-ca/products-services/10087338?tree=CatalogTree
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Logon - Telecontrol Server Basic"})
+    runzero-match: service["product"] contains "Siemens:TeleControl Server Basic"
     verified: true
     max-request: 1
     vendor: siemens

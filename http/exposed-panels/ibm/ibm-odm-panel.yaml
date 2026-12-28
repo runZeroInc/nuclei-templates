@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:ibm:operational_decision_manager:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Decision Center \\| Business Console"})
+    runzero-match: service["product"] contains "IBM:Operational Decision Manager"
     verified: true
     max-request: 1
     vendor: ibm

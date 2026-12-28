@@ -10,7 +10,7 @@ info:
   reference:
     - https://www.endian.com/community/overview/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Endian Firewall"})
+    runzero-match: service["product"] contains "Endian:Endian Firewall"
     max-request: 1
     shodan-query: 'http.title:"Endian Firewall" port:10443'
   tags: endian,firewall,network,panel,utm,vpn

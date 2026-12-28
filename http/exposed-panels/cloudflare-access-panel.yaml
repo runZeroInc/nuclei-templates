@@ -15,7 +15,7 @@ info:
     - https://developers.cloudflare.com/cloudflare-one/
     - https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Cloudflare Access"})
+    runzero-match: service["product"] contains "Cloudflare:Access"
   tags: cloudflare,panel,discovery
 
 http:

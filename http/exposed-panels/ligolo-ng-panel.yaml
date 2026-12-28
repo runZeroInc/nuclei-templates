@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/nicocha30/ligolo-ng
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Ligolo-ng"})
+    runzero-match: service["product"] contains "Ligolo-ng:Ligolo-ng"
     fofa-query: title="Ligolo-ng"
     max-request: 1
     product: ligolo-ng

@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:symantec:endpoint_protection_manager:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)symantec endpoint protection manager"})
+    runzero-match: service["product"] contains "Symantec:Endpoint Protection Manager"
     fofa-query: title="symantec endpoint protection manager"
     google-query: intitle:"symantec endpoint protection manager"
     max-request: 1

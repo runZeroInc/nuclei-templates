@@ -10,7 +10,7 @@ info:
     - https://scribblediffusion.com/
     - https://github.com/replicate/scribble-diffusion
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Scribble Diffusion"})
+    runzero-match: service["product"] contains "Replicate:Scribble Diffusion"
     verified: true
     max-request: 1
     shodan-query: title:"Scribble Diffusion"

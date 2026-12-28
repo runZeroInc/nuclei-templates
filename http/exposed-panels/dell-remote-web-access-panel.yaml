@@ -7,7 +7,7 @@ info:
   description: |
     Dell Remote Web Access is a secure web portal that enables remote access to files, applications, and desktops hosted on Dell servers.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Dell Remote web"})
+    runzero-match: service["product"] contains "Dell:Remote Web Access"
     verified: true
     max-request: 1
     fofa-query: title="Dell Remote web"

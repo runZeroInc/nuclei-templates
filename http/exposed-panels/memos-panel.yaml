@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:usememos:memos:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)memos"})
+    runzero-match: service["product"] contains "Memos:Memos"
     fofa-query: title="memos"
     google-query: intitle:"memos"
     max-request: 2

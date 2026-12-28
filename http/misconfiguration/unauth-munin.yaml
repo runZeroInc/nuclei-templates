@@ -9,7 +9,7 @@ info:
   reference:
     - https://munin-monitoring.org/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Munin"})
+    runzero-match: service["product"] contains "Munin:Munin"
     verified: true
     max-request: 2
     shodan-query: http.title:"Munin"

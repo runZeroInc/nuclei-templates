@@ -9,7 +9,7 @@ info:
     - https://github.com/windmill-labs/windmill
     - https://windmill.dev/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Windmill"})
+    runzero-match: service["product"] contains "Windmill Labs:Windmill"
     fofa-query: title="Windmill"
     max-request: 2
     product: windmill

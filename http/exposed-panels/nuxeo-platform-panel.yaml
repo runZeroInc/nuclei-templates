@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:nuxeo:nuxeo:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Nuxeo Platform"})
+    runzero-match: service["product"] contains "Nuxeo:Nuxeo Platform"
     max-request: 1
     product: nuxeo
     shodan-query: title:"Nuxeo Platform"

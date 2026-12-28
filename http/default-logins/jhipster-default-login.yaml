@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.jhipster.tech/security/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)JHipster"})
+    runzero-match: service["product"] contains "JHipster:JHipster"
     fofa-query: title="JHipster"
     max-request: 2
     shodan-query: title:"JHipster"

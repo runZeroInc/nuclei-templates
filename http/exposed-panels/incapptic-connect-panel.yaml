@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:ivanti:incapptic_connect:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)incapptic"}) || service["favicon.ico.image.mmh3"] == "-1067582922"
+    runzero-match: service["product"] contains "Ivanti:Incapptic Connect" || service["favicon.ico.image.mmh3"] == "-1067582922"
     fofa-query:
       - icon_hash=-1067582922
       - title="incapptic"

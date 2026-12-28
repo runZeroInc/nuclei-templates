@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:jetbrains:teamcity:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)teamcity"})
+    runzero-match: service["product"] contains "JetBrains:TeamCity"
     fofa-query: title=teamcity
     google-query: intitle:teamcity
     max-request: 1

@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:greenbone:greenbone_security_assistant:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)greenbone security assistant"})
+    runzero-match: service["product"] contains "Greenbone:Security Scanner"
     fofa-query: title="greenbone security assistant"
     google-query: intitle:"greenbone security assistant"
     max-request: 1

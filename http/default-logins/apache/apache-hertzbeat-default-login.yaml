@@ -9,7 +9,7 @@ info:
   reference:
     - https://github.com/apache/hertzbeat
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "HertzBeat"})
+    runzero-match: service["product"] contains "Apache:HertzBeat"
     verified: true
     max-request: 4
     shodan-query: title:"HertzBeat"

@@ -5,7 +5,7 @@ info:
   author: ritikchaddha,matejsmycka
   severity: info
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Canon iR-ADV"})
+    runzero-match: service["product"] contains "Canon:imageRUNNER ADVANCE"
     verified: true
     max-request: 2
     shodan-query: title:"Canon iR-ADV"

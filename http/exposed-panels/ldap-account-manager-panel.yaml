@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:ldap-account-manager:ldap_account_manager:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)LDAP Account Manager"})
+    runzero-match: service["product"] contains "LDAP Account Manager:LDAP Account Manager"
     max-request: 2
     product: ldap_account_manager
     shodan-query: title:"LDAP Account Manager"

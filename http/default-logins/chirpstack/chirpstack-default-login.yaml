@@ -12,7 +12,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-1392
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "ChirpStack LoRaWAN"})
+    runzero-match: service["product"] contains "ChirpStack:ChirpStack"
     fofa-query: title="ChirpStack LoRaWAN"
     max-request: 1
     shodan-query: http.title:"ChirpStack LoRaWAN"

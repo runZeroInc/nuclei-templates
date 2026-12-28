@@ -7,7 +7,7 @@ info:
   description: |
     Usermin panel was discovered.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# contains "Login to Usermin"})
+    runzero-match: service["product"] contains "Webmin:Usermin"
     verified: true
     max-request: 1
     fofa-query: "Login to Usermin"

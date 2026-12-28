@@ -10,7 +10,7 @@ info:
     - https://github.com/Netflix/metaflow-ui
     - https://metaflow.org
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Metaflow UI"})
+    runzero-match: service["product"] contains "Netflix:Metaflow"
     max-request: 1
     product: Metaflow UI
     shodan-query: 'http.title:"Metaflow UI"'

@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:kiali:kiali:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Kiali"})
+    runzero-match: service["product"] contains "Kiali:Kiali"
     max-request: 2
     product: kiali
     shodan-query: title:"Kiali"

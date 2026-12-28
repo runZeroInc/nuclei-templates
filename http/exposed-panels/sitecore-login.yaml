@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:sitecore:experience_platform:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Welcome to Sitecore"})
+    runzero-match: service["product"] contains "Sitecore:Experience Platform"
     max-request: 1
     product: experience_platform
     shodan-query: http.title:"Welcome to Sitecore"

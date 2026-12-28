@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:seeddms:seeddms:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)seeddms"})
+    runzero-match: service["product"] contains "SeedDMS:SeedDMS"
     fofa-query: title="seeddms"
     google-query: intitle:"seeddms"
     max-request: 2

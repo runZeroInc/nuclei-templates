@@ -5,7 +5,7 @@ info:
   author: DhiyaneshDk
   severity: info
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)macOS Server"})
+    runzero-match: service["product"] contains "Apple:macOS Server"
     verified: true
     max-request: 1
     shodan-query: title:"macOS Server"

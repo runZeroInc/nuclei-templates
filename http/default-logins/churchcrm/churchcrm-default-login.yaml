@@ -9,7 +9,7 @@ info:
   reference:
     - https://github.com/ChurchCRM/CRM
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)churchcrm"})
+    runzero-match: service["product"] contains "ChurchCRM:ChurchCRM"
     vendor: churchcrm
     product: churchcrm
     shodan-query: http.title:"churchcrm"

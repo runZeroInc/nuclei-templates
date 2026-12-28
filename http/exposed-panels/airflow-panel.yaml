@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-668
     cpe: cpe:2.3:a:apache:airflow:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)sign in - airflow"}) || any(each(service["html.titles"]), {# matches "(?i)airflow - dags"})
+    runzero-match: service["product"] contains "Apache:Airflow"
     fofa-query:
       - apache airflow
       - title="airflow - dags" || http.html:"apache airflow"

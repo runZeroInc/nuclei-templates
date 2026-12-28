@@ -13,7 +13,7 @@ info:
     cwe-id:
       - CWE-798
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)AstrBot"})
+    runzero-match: service["product"] contains "AstrBot:AstrBot"
     fofa-query: body="<title>AstrBot"
     max-request: 2
     product: astrbot

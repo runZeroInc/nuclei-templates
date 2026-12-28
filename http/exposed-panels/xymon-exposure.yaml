@@ -8,7 +8,7 @@ info:
   reference:
     - https://xymon.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Xymon"})
+    runzero-match: service["product"] contains "Xymon:Xymon"
     shodan-query: http.title:"Xymon"
   tags: discovery,exposure,monitoring,panel,xymon
 http:

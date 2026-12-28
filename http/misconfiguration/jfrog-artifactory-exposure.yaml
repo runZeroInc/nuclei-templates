@@ -9,7 +9,7 @@ info:
   reference:
     - https://jfrog.com/help/r/jfrog-rest-apis/artifactory-rest-apis
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Jfrog"})
+    runzero-match: service["product"] contains "JFrog:Artifactory"
     verified: true
     max-request: 1
     shodan-query: title:"Jfrog"

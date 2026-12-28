@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-668
     cpe: cpe:2.3:h:tenda:11n:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Tenda 11N Wireless Router Login Screen"})
+    runzero-match: service["product"] contains "Tenda:11N"
     google-query: intitle:"Tenda 11N Wireless Router Login Screen"
     max-request: 1
     product: 11n

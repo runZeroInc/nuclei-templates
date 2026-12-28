@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:comsenz:discuz\\!:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Discuz!"})
+    runzero-match: service["product"] contains "Comsenz:Discuz!"
     verified: true
     max-request: 1
     vendor: comsenz

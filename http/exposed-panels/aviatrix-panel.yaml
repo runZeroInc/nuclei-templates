@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:aviatrix:controller:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)aviatrix cloud controller"})
+    runzero-match: service["product"] contains "Aviatrix:Controller"
     fofa-query: title="aviatrix cloud controller"
     google-query: intitle:"aviatrix cloud controller"
     max-request: 1

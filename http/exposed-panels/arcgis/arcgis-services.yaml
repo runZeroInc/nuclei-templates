@@ -9,7 +9,7 @@ info:
   classification:
     cpe: cpe:2.3:a:esri:arcgis_server:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)arcgis"})
+    runzero-match: service["product"] contains "Esri:ArcGIS Server"
     fofa-query: title="arcgis"
     google-query: intitle:"arcgis"
     max-request: 1

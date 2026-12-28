@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:vmware:vmware_hcx:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)VMware HCX"})
+    runzero-match: service["product"] contains "VMware:HCX"
     max-request: 1
     product: vmware_hcx
     shodan-query: title:"VMware HCX"

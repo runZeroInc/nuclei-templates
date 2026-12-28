@@ -6,7 +6,7 @@ info:
   description: |
     Cnzxsoft Golden Shield Information Security Management System has a default weak password.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)中新金盾信息安全管理系统"})
+    runzero-match: service["product"] contains "Cnzxsoft:Information Security Management System"
     fofa-query: title=="中新金盾信息安全管理系统"
     max-request: 1
     verified: true

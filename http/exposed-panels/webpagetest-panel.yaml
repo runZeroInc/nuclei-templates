@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:webpagetest:webpagetest:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)WebPageTest"})
+    runzero-match: service["product"] contains "Catchpoint:WebPageTest"
     max-request: 1
     product: webpagetest
     shodan-query: title:"WebPageTest"

@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:seeddms:seeddms:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SeedDMS"})
+    runzero-match: service["product"] contains "SeedDMS:SeedDMS"
     max-request: 1
     product: seeddms
     shodan-query: http.title:"SeedDMS"

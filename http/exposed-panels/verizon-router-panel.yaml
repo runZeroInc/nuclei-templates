@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:o:verizon:fios_actiontec_mi424wr-gen31_router_firmware:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Verizon Router"})
+    runzero-match: service["product"] contains "Verizon:Fios Router"
     max-request: 1
     product: fios_actiontec_mi424wr-gen31_router_firmware
     shodan-query: http.title:"Verizon Router"

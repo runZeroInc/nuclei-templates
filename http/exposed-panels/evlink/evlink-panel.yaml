@@ -5,7 +5,7 @@ info:
   author: ritikchaddha
   severity: info
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)EVlink Local Controller"})
+    runzero-match: service["product"] contains "Schneider Electric:EVlink Local Controller"
     verified: true
     max-request: 1
     shodan-query: title:"EVlink Local Controller"

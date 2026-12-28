@@ -16,7 +16,7 @@ info:
     cwe-id: CWE-88
     cpe: cpe:2.3:a:inspur:clusterengine:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)TSCEV4\\.0"})
+    runzero-match: service["product"] contains "Inspur:ClusterEngine"
     fofa-query: title="TSCEV4.0"
     max-request: 1
     product: clusterengine

@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:fortinet:fortitester:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)fortitester"})
+    runzero-match: service["product"] contains "Fortinet:FortiTester"
     fofa-query: title="fortitester"
     google-query: intitle:"fortitester"
     max-request: 2

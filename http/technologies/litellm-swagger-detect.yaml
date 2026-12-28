@@ -10,7 +10,7 @@ info:
     - https://github.com/BerriAI/litellm
     - https://docs.litellm.ai/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)LiteLLM API - Swagger UI"})
+    runzero-match: service["product"] contains "Berri AI:LiteLLM"
     verified: true
     max-request: 1
     shodan-query: http.title:"LiteLLM API - Swagger UI"

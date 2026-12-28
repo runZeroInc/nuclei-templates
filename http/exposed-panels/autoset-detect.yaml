@@ -7,7 +7,7 @@ info:
   reference:
     - http://autoset.net/xe/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)AutoSet"})
+    runzero-match: service["product"] contains "AutoSet:AutoSet"
     verified: true
     max-request: 1
     shodan-query: title:"AutoSet"

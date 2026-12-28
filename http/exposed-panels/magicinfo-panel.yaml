@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.samsung.com/de/business/display-solutions/magicinfo/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)MagicINFO"})
+    runzero-match: service["product"] contains "Samsung:MagicINFO"
     verified: true
     max-request: 2
     vendor: samsung

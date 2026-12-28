@@ -12,7 +12,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "WSO2 Management Console"})
+    runzero-match: service["product"] contains "WSO2:Identity Server"
     max-request: 1
   tags: default-login,vuln,wso2
 http:

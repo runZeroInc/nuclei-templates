@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:h:sonicwall:tz_350:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)sonicwall network security login"})
+    runzero-match: service["product"] contains "SonicWall:SonicOS"
     fofa-query: title="sonicwall network security login"
     google-query: intitle:"sonicwall network security login"
     max-request: 2

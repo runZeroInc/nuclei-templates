@@ -9,7 +9,7 @@ info:
   reference:
     - https://github.com/librespeed/speedtest
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)LibreSpeed"})
+    runzero-match: service["product"] contains "LibreSpeed:LibreSpeed"
     verified: true
     max-request: 1
     shodan-query: title:"LibreSpeed"

@@ -9,7 +9,7 @@ info:
     - https://github.com/mealie-recipes/mealie
     - https://mealie.io/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Mealie"})
+    runzero-match: service["product"] contains "Mealie:Mealie"
     fofa-query: title="Mealie"
     max-request: 2
     product: mealie

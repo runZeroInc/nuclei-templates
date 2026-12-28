@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:esphome:esphome:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login - esphome"})
+    runzero-match: service["product"] contains "ESPHome:ESPHome"
     fofa-query: title="login - esphome"
     google-query: intitle:"login - esphome"
     max-request: 1

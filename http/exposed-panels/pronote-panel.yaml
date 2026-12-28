@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.index-education.com/fr/logiciel-gestion-vie-scolaire.php
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)PRONOTE"})
+    runzero-match: service["product"] contains "Index Education:PRONOTE"
     max-request: 1
     shodan-query: http.title:"PRONOTE"
   tags: panel,pronote,login,discovery

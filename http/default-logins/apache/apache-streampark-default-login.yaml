@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:apache:streampark:*:*:*:*:*:*:*,cpe:2.3:a:apache:streampark:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Apache StreamPark"})
+    runzero-match: service["product"] contains "Apache:StreamPark"
     max-request: 4
     product: streampark
     shodan-query: title:"Apache StreamPark"

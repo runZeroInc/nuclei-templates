@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:oracle:weblogic_server:*:*:*:*:-:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)oracle peoplesoft sign-in"})
+    runzero-match: service["product"] contains "Oracle:PeopleSoft"
     max-request: 1
     vendor: oracle
     product: weblogic_server

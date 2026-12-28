@@ -11,7 +11,7 @@ info:
     cwe-id:
       - CWE-89
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)用友U8CRM"})
+    runzero-match: service["product"] contains "Yonyou:U8 CRM"
     fofa-query: title="用友U8CRM"
     max-request: 1
     verified: true

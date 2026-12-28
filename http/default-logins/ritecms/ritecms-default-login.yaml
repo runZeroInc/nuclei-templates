@@ -9,7 +9,7 @@ info:
   reference:
     - https://ritecms.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ritecms"})
+    runzero-match: service["product"] contains "RiteCMS:RiteCMS"
     verified: true
     max-request: 1
     fofa-query: title="ritecms"

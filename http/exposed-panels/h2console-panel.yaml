@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:h2database:h2:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)h2 console"})
+    runzero-match: service["product"] contains "H2:H2 Database"
     fofa-query: title="h2 console"
     google-query: intitle:"h2 console"
     max-request: 1

@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:traefik:traefik:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)traefik"})
+    runzero-match: service["product"] contains "Traefik Labs:Traefik Proxy"
     verified: true
     max-request: 1
     vendor: traefik

@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:ssh:privx:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)PrivX"})
+    runzero-match: service["product"] contains "SSH Communications Security:PrivX"
     max-request: 1
     product: privx
     shodan-query: title:"PrivX"

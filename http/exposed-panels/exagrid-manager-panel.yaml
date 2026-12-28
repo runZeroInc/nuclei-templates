@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:h:exagrid:backup_appliance:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)exagrid manager"})
+    runzero-match: service["product"] contains "ExaGrid:Backup Appliance"
     fofa-query: title="exagrid manager"
     google-query: intitle:"exagrid manager"
     max-request: 1

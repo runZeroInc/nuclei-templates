@@ -10,7 +10,7 @@ info:
   classification:
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^ARTEX"})
+    runzero-match: service["product"] contains "ARTEX:ARTEX"
     fofa-query: icon_hash="-576220750"
     max-request: 2
     verified: true

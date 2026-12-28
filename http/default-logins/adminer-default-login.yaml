@@ -12,7 +12,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)adminer"})
+    runzero-match: service["product"] contains "Adminer:Adminer"
     max-request: 5
     shodan-query: http.title:adminer
     verified: true

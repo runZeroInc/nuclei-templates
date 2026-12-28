@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:sonarsource:sonarqube:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SonarQube"})
+    runzero-match: service["product"] contains "SonarQube:SonarQube"
     max-request: 4
     product: sonarqube
     shodan-query: title:"Sonarqube"

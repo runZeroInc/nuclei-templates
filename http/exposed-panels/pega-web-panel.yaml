@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:pega:platform:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)pega platform"})
+    runzero-match: service["product"] contains "Pegasystems:Pega Platform"
     fofa-query: title="pega platform"
     google-query:
       - inurl:"/prweb/PRAuth/app/default"

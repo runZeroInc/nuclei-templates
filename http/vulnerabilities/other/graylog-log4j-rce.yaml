@@ -15,7 +15,7 @@ info:
     cwe-id: CWE-502,CWE-77
     cpe: cpe:2.3:a:graylog:graylog:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Graylog Web Interface"})
+    runzero-match: service["product"] contains "Graylog:Graylog"
     max-request: 1
     product: graylog
     shodan-query: title:"Graylog Web Interface"

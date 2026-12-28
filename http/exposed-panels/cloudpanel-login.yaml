@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:a:mgt-commerce:cloudpanel:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: service["favicon.ico.image.mmh3"] == "151132309" || any(each(service["html.titles"]), {# matches "(?i)cloudpanel"})
+    runzero-match: service["favicon.ico.image.mmh3"] == "151132309" || service["product"] contains "MGT-Commerce:CloudPanel"
     fofa-query:
       - icon_hash="151132309"
       - title="cloudpanel"

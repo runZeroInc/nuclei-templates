@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:apache:nifi:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)NiFi"})
+    runzero-match: service["product"] contains "Apache:NiFi"
     max-request: 1
     product: nifi
     shodan-query: title:"NiFi"

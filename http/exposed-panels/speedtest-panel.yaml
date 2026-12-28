@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:speed_test_project:speed_test:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Speedtest Tracker"})
+    runzero-match: service["product"] contains "Speedtest Tracker:Speedtest Tracker"
     verified: true
     max-request: 1
     vendor: speed_test_project

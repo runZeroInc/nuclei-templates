@@ -8,7 +8,7 @@ info:
   reference:
     - https://stackstorm.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^StackStorm Web UI"})
+    runzero-match: service["product"] contains "StackStorm:StackStorm"
     max-request: 1
     product: stackstorm
     shodan-query: html:"StackStorm Web UI"

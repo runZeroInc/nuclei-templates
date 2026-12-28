@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:mybb:mybb:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)mybb"})
+    runzero-match: service["product"] contains "MyBB:MyBB"
     verified: true
     max-request: 1
     vendor: mybb

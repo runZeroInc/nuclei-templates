@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:apache:ranger:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Ranger - Sign In"})
+    runzero-match: service["product"] contains "Apache:Ranger"
     max-request: 1
     product: ranger
     shodan-query: http.title:"Ranger - Sign In"

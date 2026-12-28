@@ -12,7 +12,7 @@ info:
   classification:
     cpe: cpe:2.3:a:dockge.kuma:dockge:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Dockge"})
+    runzero-match: service["product"] contains "Dockge:Dockge"
     verified: true
     max-request: 1
     vendor: dockge.kuma

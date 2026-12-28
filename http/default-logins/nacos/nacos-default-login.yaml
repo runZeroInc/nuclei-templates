@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:alibaba:nacos:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Nacos"})
+    runzero-match: service["product"] contains "Alibaba:Nacos"
     fofa-query: title=="Nacos"
     max-request: 2
     product: nacos

@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:gargoyle-router:gargoyle:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Gargoyle Router Management Utility"})
+    runzero-match: service["product"] contains "Gargoyle:Gargoyle"
     max-request: 1
     product: gargoyle
     shodan-query: title:"Gargoyle Router Management Utility"

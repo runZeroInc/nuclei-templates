@@ -7,7 +7,7 @@ info:
   description: |
     txAdmin panel was discovered.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)txAdmin Login"})
+    runzero-match: service["product"] contains "txAdmin:txAdmin"
     verified: true
     max-request: 1
     fofa-query: title="txAdmin Login"

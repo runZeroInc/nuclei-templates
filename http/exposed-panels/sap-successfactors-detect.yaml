@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:sap:successfactors:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login - sap successfactors"})
+    runzero-match: service["product"] contains "SAP:SuccessFactors"
     fofa-query: title="login - sap successfactors"
     google-query: intitle:"login - sap successfactors"
     max-request: 2

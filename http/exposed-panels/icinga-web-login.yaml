@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:icinga:icinga_web_2:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)icinga web 2 login"}) || any(each(service["html.titles"]), {# matches "(?i)icinga"})
+    runzero-match: service["product"] contains "Icinga:Icinga Web 2"
     fofa-query:
       - title="icinga web 2 login"
       - title="icinga"

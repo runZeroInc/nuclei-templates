@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:apereo:central_authentication_service:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)'cas"})
+    runzero-match: service["product"] contains "Apereo:CAS"
     fofa-query: title='cas - central authentication service'
     github: https://github.com/apereo/cas
     google-query: intitle:'cas - central authentication service'

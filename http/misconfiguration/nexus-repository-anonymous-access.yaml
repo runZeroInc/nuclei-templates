@@ -13,7 +13,7 @@ info:
     cvss-score: 6.5
     cwe-id: CWE-276
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Nexus Repository Manager"})
+    runzero-match: service["product"] contains "Apache:Nexus Repository Manager"
     fofa-query: title="Nexus Repository Manager"
     max-request: 1
     shodan-query: title:"Nexus Repository Manager"

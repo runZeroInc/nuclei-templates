@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:fit2cloud:jumpserver:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)'JumpServer'"})
+    runzero-match: service["product"] contains "FIT2CLOUD:JumpServer"
     max-request: 2
     product: jumpserver
     shodan-query: http.title:'JumpServer'

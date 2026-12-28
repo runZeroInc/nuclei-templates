@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:github:enterprise_server:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Setup GitHub Enterprise"})
+    runzero-match: service["product"] contains "GitHub:Enterprise"
     max-request: 1
     product: enterprise_server
     shodan-query:

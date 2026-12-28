@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.oracle.com/middleware/technologies/internet-application-server.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Oracle Containers for J2EE"})
+    runzero-match: service["product"] contains "Oracle:Application Server Containers for J2EE"
     verified: true
     max-request: 1
     shodan-query: http.title:"Oracle Containers for J2EE"

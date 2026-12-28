@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:planetestream:planet_estream:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login - planet estream"})
+    runzero-match: service["product"] contains "Planet eStream:Planet eStream"
     fofa-query: title="login - planet estream"
     google-query: intitle:"login - planet estream"
     max-request: 1

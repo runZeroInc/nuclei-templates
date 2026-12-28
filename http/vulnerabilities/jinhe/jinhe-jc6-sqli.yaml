@@ -12,7 +12,7 @@ info:
     cwe-id:
       - CWE-89
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)金和协同管理平台"})
+    runzero-match: service["product"] contains "Jinher:Jinher OA"
     fofa-query: title="金和协同管理平台"
     max-request: 1
     verified: true

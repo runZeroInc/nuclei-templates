@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:retool:retool:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Retool"})
+    runzero-match: service["product"] contains "Retool:Retool"
     max-request: 1
     product: retool
     shodan-query: title:"Retool"

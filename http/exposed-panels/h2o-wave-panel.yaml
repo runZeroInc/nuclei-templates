@@ -9,7 +9,7 @@ info:
     - https://github.com/h2oai/wave
     - https://wave.h2o.ai/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)H2O Wave"})
+    runzero-match: service["product"] contains "H2O.ai:Wave"
     max-request: 1
     product: wave
     shodan-query: 'http.title:"H2O Wave"'

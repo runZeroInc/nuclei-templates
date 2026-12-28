@@ -9,7 +9,7 @@ info:
     - https://docs.weblate.org/en/latest/admin/security.html
     - https://github.com/WeblateOrg/weblate
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Weblate"})
+    runzero-match: service["product"] contains "Weblate:Weblate"
     fofa-query: title="Weblate"
     max-request: 1
     shodan-query: http.title:"Weblate"

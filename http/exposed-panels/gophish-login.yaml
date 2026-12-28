@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:getgophish:gophish:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Gophish - Login"})
+    runzero-match: service["product"] contains "Gophish:Gophish"
     max-request: 1
     product: gophish
     shodan-query: http.title:"Gophish - Login"

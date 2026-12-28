@@ -11,7 +11,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SolarWinds Orion"})
+    runzero-match: service["product"] contains "SolarWinds:Orion Platform"
     max-request: 2
   tags: default-login,solarwinds,vuln
 http:

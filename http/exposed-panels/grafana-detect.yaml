@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)grafana"})
+    runzero-match: service["product"] contains "Grafana Labs:Grafana"
     category: devops
     fofa-query:
       - title="grafana"

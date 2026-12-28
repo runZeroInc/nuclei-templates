@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:argoproj:argo_cd:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Argo CD"})
+    runzero-match: service["product"] contains "Argo Project:Argo CD"
     max-request: 2
     product: argo_cd
     shodan-query: http.title:"Argo CD"

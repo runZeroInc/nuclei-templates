@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/apache/sling
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Apache Sling"})
+    runzero-match: service["product"] contains "Apache:Sling"
     max-request: 1
     product: sling
     shodan-query: title:"Apache Sling"

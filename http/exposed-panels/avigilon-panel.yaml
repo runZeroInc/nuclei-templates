@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:avigilon:avigilon_control_center:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)login - avigilon control center"})
+    runzero-match: service["product"] contains "Avigilon:Avigilon Control Center"
     fofa-query: title="login - avigilon control center"
     google-query: intitle:"login - avigilon control center"
     max-request: 1

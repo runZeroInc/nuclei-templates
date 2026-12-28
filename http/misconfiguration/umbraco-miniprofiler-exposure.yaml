@@ -9,7 +9,7 @@ info:
     - https://miniprofiler.com/
     - https://umbraco.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Umbraco"})
+    runzero-match: service["product"] contains "Umbraco:Umbraco CMS"
     fofa-query: title="Umbraco"
     shodan-query: http.title:"Umbraco"
   tags: debug,exposure,miniprofiler,misconfig,umbraco,vuln

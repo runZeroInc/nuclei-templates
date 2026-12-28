@@ -9,7 +9,7 @@ info:
   classification:
     cpe: cpe:2.3:a:freshrss:freshrss:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Freshrss"})
+    runzero-match: service["product"] contains "FreshRSS:FreshRSS"
     verified: true
     max-request: 1
     vendor: freshrss

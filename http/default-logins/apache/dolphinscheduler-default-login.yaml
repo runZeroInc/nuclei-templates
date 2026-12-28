@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:apache:dolphinscheduler:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "DolphinScheduler"})
+    runzero-match: service["product"] contains "Apache:DolphinScheduler"
     max-request: 1
     product: dolphinscheduler
     shodan-query: http.title:"DolphinScheduler"

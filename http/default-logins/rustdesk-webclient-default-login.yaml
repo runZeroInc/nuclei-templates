@@ -10,7 +10,7 @@ info:
     - https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/console/
     - https://github.com/rustdesk/rustdesk-server-pro
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)RustDesk API Admin"})
+    runzero-match: service["product"] contains "RustDesk:RustDesk Server Pro"
     verified: true
     max-request: 2
     shodan-query: title:"RustDesk API Admin"

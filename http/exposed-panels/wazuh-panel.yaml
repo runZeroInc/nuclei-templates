@@ -9,7 +9,7 @@ info:
   classification:
     cpe: cpe:2.3:a:wazuh:wazuh:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)wazuh"})
+    runzero-match: service["product"] contains "Wazuh:Wazuh"
     fofa-query: title="wazuh"
     google-query: intitle:"wazuh"
     max-request: 1

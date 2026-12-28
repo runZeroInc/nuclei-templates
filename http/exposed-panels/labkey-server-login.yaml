@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:labkey:labkey_server:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: 'any(each(service["html.titles"]), {# matches "(?i)sign in: /home"})'
+    runzero-match: 'service["product"] contains "LabKey:LabKey Server"'
     fofa-query: 'title="sign in: /home"'
     google-query: 'intitle:"sign in: /home"'
     max-request: 2

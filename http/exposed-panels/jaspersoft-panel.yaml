@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:tibco:jaspersoft:*:*:*:*:aws_with_multi-tenancy:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)jaspersoft"})
+    runzero-match: service["product"] contains "TIBCO:Jaspersoft"
     fofa-query: title="jaspersoft"
     google-query: intitle:"jaspersoft"
     max-request: 2

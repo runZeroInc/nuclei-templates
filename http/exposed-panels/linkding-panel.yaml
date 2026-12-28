@@ -9,7 +9,7 @@ info:
     - https://github.com/sissbruecker/linkding
     - https://linkding.link/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Linkding"})
+    runzero-match: service["product"] contains "linkding:linkding"
     fofa-query: title="Linkding"
     max-request: 2
     product: linkding

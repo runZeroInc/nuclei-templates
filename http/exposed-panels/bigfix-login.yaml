@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:hcltech:bigfix_mobile:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)BigFix"})
+    runzero-match: service["product"] contains "HCL:BigFix"
     google-query: intitle:"BigFix"
     max-request: 1
     product: bigfix_mobile

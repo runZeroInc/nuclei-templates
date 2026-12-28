@@ -9,7 +9,7 @@ info:
     - https://owncast.online/docs/configuration/
     - https://owncast.online/quickstart/configure/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Owncast"})
+    runzero-match: service["product"] contains "Owncast:Owncast"
     fofa-query: app="Owncast"
     max-request: 2
     shodan-query: http.title:"Owncast"

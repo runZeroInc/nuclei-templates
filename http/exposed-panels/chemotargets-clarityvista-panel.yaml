@@ -9,7 +9,7 @@ info:
   reference:
     - https://chemotargets.com/clarityvista/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ClarityVista"})
+    runzero-match: service["product"] contains "Chemotargets:Clarity Vista"
     verified: true
     max-request: 1
     shodan-query: http.title:"ClarityVista"

@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-502,CWE-77
     cpe: cpe:2.3:a:cisco:webex_meetings_online:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Cisco WebEx"})
+    runzero-match: service["product"] contains "Cisco:Webex Meetings"
     max-request: 1
     product: webex_meetings_online
     shodan-query: title:"Cisco WebEx"

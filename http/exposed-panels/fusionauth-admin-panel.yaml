@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:a:fusionauth:fusionauth:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)fusionauth"})
+    runzero-match: service["product"] contains "FusionAuth:FusionAuth"
     fofa-query: title="fusionauth"
     google-query: intitle:"fusionauth"
     max-request: 2

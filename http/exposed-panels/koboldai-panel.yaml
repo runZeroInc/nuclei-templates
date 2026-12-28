@@ -9,7 +9,7 @@ info:
     - https://github.com/LostRuins/koboldcpp
     - https://github.com/KoboldAI/KoboldAI-Client
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)KoboldAI Lite"})
+    runzero-match: service["product"] contains "KoboldAI:KoboldAI Lite"
     max-request: 1
     product: koboldai
     shodan-query: 'http.title:"KoboldAI Lite"'

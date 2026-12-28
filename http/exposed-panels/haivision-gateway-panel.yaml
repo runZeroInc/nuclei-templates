@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.haivision.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Haivision Gateway"})
+    runzero-match: service["product"] contains "Haivision:Media Gateway"
     verified: true
     max-request: 1
     shodan-query: http.title:"Haivision Gateway"

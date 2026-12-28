@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.manageengine.com/products/applications_manager/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Applications Manager Login Screen"})
+    runzero-match: service["product"] contains "ManageEngine:Applications Manager"
     max-request: 3
     shodan-query: title:"Applications Manager Login Screen"
     verified: true

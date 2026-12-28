@@ -10,7 +10,7 @@ info:
       - CWE-89
     cpe: cpe:2.3:a:esafenet:cdg:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)电子文档安全管理系统"})
+    runzero-match: service["product"] contains "Esafenet:CDG"
     fofa-query: title="电子文档安全管理系统",body="CDGServer3/"
     max-request: 1
     product: cdg

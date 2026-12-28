@@ -13,7 +13,7 @@ info:
     - https://github.com/lucent-sea/Remotely
     - https://github.com/lucent-sea/Remotely/blob/master/README.md
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Remotely$"})
+    runzero-match: service["product"] contains "Remotely:Remotely"
     framework: aspnetcore
     max-request: 2
     product: remotely

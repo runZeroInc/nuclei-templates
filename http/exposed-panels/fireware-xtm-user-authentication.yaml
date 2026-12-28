@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:watchguard:fireware_xtm:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)fireware xtm user authentication"})
+    runzero-match: service["product"] contains "WatchGuard:Fireware XTM"
     fofa-query: title="fireware xtm user authentication"
     google-query: intitle:"fireware xtm user authentication"
     max-request: 1

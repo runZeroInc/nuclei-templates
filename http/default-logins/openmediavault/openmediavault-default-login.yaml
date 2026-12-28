@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:openmediavault:openmediavault:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "OpenMediaVault"})
+    runzero-match: service["product"] contains "OpenMediaVault:OpenMediaVault"
     max-request: 1
     product: openmediavault
     shodan-query: title:"OpenMediaVault"

@@ -7,7 +7,7 @@ info:
   description: |
     Enablix panel was detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Enablix"})
+    runzero-match: service["product"] contains "Enablix:Enablix"
     max-request: 1
     shodan-query: title:"Enablix"
   tags: enablix,login,panel,discovery

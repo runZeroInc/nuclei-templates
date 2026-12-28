@@ -9,7 +9,7 @@ info:
     - https://github.com/All-Hands-AI/OpenHands
     - https://www.all-hands.dev/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenHands"})
+    runzero-match: service["product"] contains "All Hands AI:OpenHands"
     max-request: 1
     product: openhands
     shodan-query: 'http.title:"OpenHands"'

@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:qbittorrent:qbittorrent:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)qbittorrent"})
+    runzero-match: service["product"] contains "qBittorrent:qBittorrent"
     fofa-query: title="qbittorrent"
     google-query: intitle:"qbittorrent"
     max-request: 1

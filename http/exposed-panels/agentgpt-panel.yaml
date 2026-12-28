@@ -9,7 +9,7 @@ info:
     - https://github.com/reworkd/AgentGPT
     - https://agentgpt.reworkd.ai/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)AgentGPT"})
+    runzero-match: service["product"] contains "Reworkd:AgentGPT"
     max-request: 1
     product: agentgpt
     shodan-query: 'http.title:"AgentGPT"'

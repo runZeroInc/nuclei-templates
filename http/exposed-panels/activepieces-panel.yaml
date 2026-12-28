@@ -9,7 +9,7 @@ info:
     - https://github.com/activepieces/activepieces
     - https://www.activepieces.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Activepieces"})
+    runzero-match: service["product"] contains "Activepieces:Activepieces"
     max-request: 1
     product: activepieces
     shodan-query: 'http.title:"Activepieces"'

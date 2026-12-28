@@ -9,7 +9,7 @@ info:
     - https://github.com/SigNoz/signoz
     - https://signoz.io/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Open source Observability platform \\| SigNoz"})
+    runzero-match: service["product"] contains "SigNoz:SigNoz"
     fofa-query: title="SigNoz"
     max-request: 2
     product: signoz

@@ -8,7 +8,7 @@ info:
     Detects Celonis Process Intelligence login panels.
   reference: https://www.celonis.com
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "(?i)Amazing insights\\. Better results\\."}) || any(each(service["html.titles"]), {# matches "(?i)Celonis"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "(?i)Amazing insights\\. Better results\\."}) || service["product"] contains "Celonis:Celonis"
     max-request: 1
     vendor: celonis
     product: celonis

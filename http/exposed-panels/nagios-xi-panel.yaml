@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:nagios:nagios_xi:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)nagios xi"})
+    runzero-match: service["product"] contains "Nagios:Nagios XI"
     fofa-query:
       - title="nagios xi"
       - app="nagios-xi"

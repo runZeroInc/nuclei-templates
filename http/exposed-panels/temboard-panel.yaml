@@ -10,7 +10,7 @@ info:
     - https://labs.dalibo.com/temboard
     - https://github.com/dalibo/temboard/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)temBoard"})
+    runzero-match: service["product"] contains "Dalibo:temBoard"
     verified: true
     max-request: 1
     shodan-query: http.title:"temBoard"

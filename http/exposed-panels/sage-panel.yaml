@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:sage:x3:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)sage x3"})
+    runzero-match: service["product"] contains "Sage:Sage X3 Syracuse Web Server"
     fofa-query: title="sage x3"
     google-query: intitle:"sage x3"
     max-request: 1

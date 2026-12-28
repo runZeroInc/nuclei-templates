@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:sap:hybris:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Hybris"})
+    runzero-match: service["product"] contains "SAP:Hybris"
     max-request: 3
     product: hybris
     shodan-query: title:"Hybris"

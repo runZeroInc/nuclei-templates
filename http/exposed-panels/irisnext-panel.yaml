@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.irislink.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)irisnext"})
+    runzero-match: service["product"] contains "IRIS:IRISNext"
     verified: true
     max-request: 1
     shodan-query: http.title:"irisnext"

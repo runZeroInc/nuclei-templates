@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:webroot:secureanywhere:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Webroot - Login"})
+    runzero-match: service["product"] contains "Webroot:SecureAnywhere"
     max-request: 1
     product: secureanywhere
     shodan-query: title:"Webroot - Login"

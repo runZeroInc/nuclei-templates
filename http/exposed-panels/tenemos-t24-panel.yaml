@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.temenos.com/products/core-banking
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)T24 Sign in"})
+    runzero-match: service["product"] contains "Temenos:T24"
     verified: true
     max-request: 1
     shodan-query: http.title:"T24 Sign in"

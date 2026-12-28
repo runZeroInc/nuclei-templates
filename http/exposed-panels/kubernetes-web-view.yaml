@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:kubernetes:kubernetes:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)kubernetes web view"})
+    runzero-match: service["product"] contains "Kubernetes Web View:Kubernetes Web View"
     fofa-query:
       - title="kubernetes web view"
       - app="kubernetes-enterprise-manager"

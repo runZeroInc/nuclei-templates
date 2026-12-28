@@ -9,7 +9,7 @@ info:
     cwe-id:
       - CWE-89
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)电子文档安全管理系统"})
+    runzero-match: service["product"] contains "Esafenet:CDG"
     fofa-query: title="电子文档安全管理系统",body="CDGServer3/"
     hunter-query: web.title="电子文档安全管理系统",web.body="CDGServer3/"
     max-request: 1

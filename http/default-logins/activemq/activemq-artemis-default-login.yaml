@@ -8,7 +8,7 @@ info:
   reference:
     - https://activemq.apache.org/components/artemis/documentation/latest/management-console.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# contains "ActiveMQ Artemis Console"})
+    runzero-match: service["product"] contains "Apache:ActiveMQ Artemis"
     max-request: 2
     product: activemq
     shodan-query: title:"ActiveMQ Artemis Console"

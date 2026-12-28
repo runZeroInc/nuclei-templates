@@ -10,7 +10,7 @@ info:
     - https://reposilite.com/
     - https://github.com/dzikoysk/reposilite
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)reposilite"})
+    runzero-match: service["product"] contains "Reposilite:Reposilite"
     verified: true
     max-request: 1
     shodan-query: http.title:"reposilite"

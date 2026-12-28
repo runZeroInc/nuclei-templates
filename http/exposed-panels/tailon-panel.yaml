@@ -7,7 +7,7 @@ info:
   reference:
     - https://github.com/gvalkov/tailon
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)tailon"})
+    runzero-match: service["product"] contains "Tailon:Tailon"
     verified: true
     max-request: 1
     shodan-query: title:"tailon"

@@ -7,7 +7,7 @@ info:
   reference:
     - https://twitter.com/ynsmroztas/status/1680961398011047936
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)WoodWing Studio Server"})
+    runzero-match: service["product"] contains "WoodWing:Studio Server"
     verified: true
     max-request: 2
     shodan-query: http.title:"WoodWing Studio Server"

@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:fortinet:fortiweb:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)fortiweb - "})
+    runzero-match: service["product"] contains "Fortinet:FortiWeb"
     fofa-query: title="fortiweb - "
     google-query: intitle:"fortiweb - "
     max-request: 1

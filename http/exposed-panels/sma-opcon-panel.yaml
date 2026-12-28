@@ -8,7 +8,7 @@ info:
   reference:
     - https://smatechnologies.com/product-opcon
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^SMA OpCon Solution Manager$"})
+    runzero-match: service["product"] contains "SMA Technologies:OpCon"
     max-request: 2
     shodan-query: http.title:"SMA OpCon"
     verified: true

@@ -6,7 +6,7 @@ info:
   description: |
     Joplin Server login panel detected.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Joplin Server"})
+    runzero-match: service["product"] contains "Joplin:Joplin Server"
     max-request: 1
     shodan-query: title:"Joplin Server"
     verified: true

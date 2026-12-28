@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:zohocorp:manageengine_desktop_central:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)manageengine desktop central 10"})
+    runzero-match: service["product"] contains "ManageEngine:Desktop Central"
     fofa-query:
       - title="manageengine desktop central 10"
       - app="zoho-manageengine-desktop"

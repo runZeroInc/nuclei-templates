@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:yellowfinbi:yellowfin:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Yellowfin Information Collaboration"})
+    runzero-match: service["product"] contains "Yellowfin:Yellowfin BI"
     verified: true
     max-request: 1
     vendor: yellowfinbi

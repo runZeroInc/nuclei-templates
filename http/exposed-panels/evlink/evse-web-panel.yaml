@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:o:schneider-electric:evlink_charging_station_firmware:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)evse web interface"})
+    runzero-match: service["product"] contains "Schneider Electric:EVlink"
     fofa-query:
       - title="EVSE Web Interface"
       - title="evse web interface"

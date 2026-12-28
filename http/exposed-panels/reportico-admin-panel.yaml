@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:reportico:reportico:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)reportico administration page"})
+    runzero-match: service["product"] contains "Reportico:Reportico"
     fofa-query: title="reportico administration page"
     google-query: intitle:"reportico administration page"
     max-request: 2

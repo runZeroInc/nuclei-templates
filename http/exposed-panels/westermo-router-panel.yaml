@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.westermo.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^lynx - westermo"})
+    runzero-match: service["product"] contains "Westermo:Lynx"
     max-request: 1
     product: lynx-router
     shodan-query: 'http.html:"Westermo"'

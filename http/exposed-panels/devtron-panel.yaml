@@ -8,7 +8,7 @@ info:
   reference:
     - https://devtron.ai/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Devtron"})
+    runzero-match: service["product"] contains "Devtron:Devtron"
     max-request: 1
     shodan-query: http.title:"Devtron"
   tags: devtron,discovery,panel

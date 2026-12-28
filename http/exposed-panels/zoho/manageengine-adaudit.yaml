@@ -13,7 +13,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:zohocorp:manageengine_adaudit_plus:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)adaudit plus"})
+    runzero-match: service["product"] contains "ManageEngine:ADAudit Plus"
     fofa-query: title="adaudit plus" || http.title:"manageengine - admanager plus"
     google-query: intitle:"adaudit plus" || http.title:"manageengine - admanager plus"
     max-request: 2

@@ -9,7 +9,7 @@ info:
   reference:
     - https://github.com/open-metadata/OpenMetadata
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenMetadata"})
+    runzero-match: service["product"] contains "OpenMetadata:OpenMetadata"
     verified: true
     max-request: 1
     fofa-query: title="OpenMetadata"

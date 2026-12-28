@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:samsung:syncthru_web_service:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)syncthru web service"})
+    runzero-match: service["product"] contains "Samsung:SyncThru Web Service"
     fofa-query: title="syncthru web service"
     google-query: intitle:"syncthru web service"
     max-request: 1

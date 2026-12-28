@@ -9,7 +9,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "NetSUS Server Login"})
+    runzero-match: service["product"] contains "Jamf:NetSUS Server"
     max-request: 1
     shodan-query: http.title:"NetSUS Server Login"
   tags: default-login,netsus,vuln

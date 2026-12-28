@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:appwrite:appwrite:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)sign in - appwrite"}) || service["favicon.ico.image.mmh3"] == "-633108100"
+    runzero-match: service["product"] contains "Appwrite:Appwrite" || service["favicon.ico.image.mmh3"] == "-633108100"
     fofa-query:
       - icon_hash=-633108100
       - title="sign in - appwrite"

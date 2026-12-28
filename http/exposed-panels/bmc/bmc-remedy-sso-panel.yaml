@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.bmc.com/it-solutions/remedy-itsm.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)BMC Remedy Single Sign-On domain data entry"})
+    runzero-match: service["product"] contains "BMC:Remedy Single Sign-On"
     verified: true
     max-request: 2
     shodan-query: http.title:"BMC Remedy Single Sign-On domain data entry"

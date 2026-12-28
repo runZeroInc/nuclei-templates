@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.metabase.com/docs/latest/installation-and-operation/installing-metabase
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Metabase"}) && any(each(service["http.bodies"]), {# contains "setup"})
+    runzero-match: service["product"] contains "Metabase:Metabase" && any(each(service["http.bodies"]), {# contains "setup"})
     verified: true
     max-request: 1
     shodan-query: http.title:"Metabase" http.html:"setup"

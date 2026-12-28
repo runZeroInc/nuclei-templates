@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:buildbot:buildbot:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)buildbot"})
+    runzero-match: service["product"] contains "Buildbot:Buildbot"
     fofa-query: title="buildbot"
     google-query: intitle:"buildbot"
     max-request: 1

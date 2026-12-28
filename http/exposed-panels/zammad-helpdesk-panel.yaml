@@ -10,7 +10,7 @@ info:
     - https://github.com/zammad/zammad
     - https://zammad.org/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Zammad Helpdesk"})
+    runzero-match: service["product"] contains "Zammad:Zammad"
     verified: true
     max-request: 1
     vendor: zammad

@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:ibm:financial_transaction_manager:*:*:*:*:digital_payments:*:*:*
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "(?i)ftm manager"}) || any(each(service["html.titles"]), {# matches "(?i)ftm manager"})
+    runzero-match: any(each(service["http.bodies"]), {# matches "(?i)ftm manager"}) || service["product"] contains "IBM:Financial Transaction Manager"
     fofa-query:
       - title="ftm manager"
       - body="ftm manager"

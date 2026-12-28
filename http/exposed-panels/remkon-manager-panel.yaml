@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:nascent:remkon_device_manager:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Remkon Device Manager"})
+    runzero-match: service["product"] contains "Nascent Technology:RemKon Device Manager"
     max-request: 1
     product: remkon_device_manager
     shodan-query: http.title:"Remkon Device Manager"

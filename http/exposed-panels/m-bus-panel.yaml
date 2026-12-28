@@ -5,7 +5,7 @@ info:
   author: DhiyaneshDk
   severity: info
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)JC-e converter webinterface"})
+    runzero-match: service["product"] contains "JC-e:M-Bus Converter"
     verified: true
     max-request: 1
     shodan-query: title:"JC-e converter webinterface"

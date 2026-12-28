@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:ispconfig:ispconfig:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "ISPConfig"})
+    runzero-match: service["product"] contains "ISPConfig:ISPConfig"
     max-request: 1
     product: ispconfig
     shodan-query: title:"ISPConfig" http.favicon.hash:483383992

@@ -11,7 +11,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Airflow"})
+    runzero-match: service["product"] contains "Apache:Airflow"
     max-request: 2
     product: airflow
     shodan-query: title:"Airflow"

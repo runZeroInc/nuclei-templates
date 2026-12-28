@@ -9,7 +9,7 @@ info:
     - https://github.com/actualbudget/actual
     - https://actualbudget.org/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Actual$"})
+    runzero-match: service["product"] contains "Actual Budget:Actual Budget"
     max-request: 1
     product: actual_budget
     shodan-query: title:"Actual"

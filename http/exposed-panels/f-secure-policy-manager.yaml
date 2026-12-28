@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:withsecure:f-secure_policy_manager:*:*:*:*:windows:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)f-secure policy manager server"})
+    runzero-match: service["product"] contains "F-Secure:Policy Manager"
     fofa-query: title="f-secure policy manager server"
     google-query: intitle:"f-secure policy manager server"
     max-request: 1

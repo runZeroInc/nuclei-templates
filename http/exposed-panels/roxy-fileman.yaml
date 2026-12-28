@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:roxyfileman:roxy_fileman:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)roxy file manager"})
+    runzero-match: service["product"] contains "Roxy Fileman:Roxy Fileman"
     fofa-query: title="roxy file manager"
     google-query:
       - intitle:"Roxy file manager"

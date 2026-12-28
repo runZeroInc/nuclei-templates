@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.digitalocean.com/community/tutorials/how-to-install-the-openlitespeed-web-server-on-ubuntu-18-04
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)OpenLiteSpeed WebAdmin"})
+    runzero-match: service["product"] contains "LiteSpeed Technologies:OpenLiteSpeed"
     fofa-query: title="OpenLiteSpeed WebAdmin"
     max-request: 1
     verified: true

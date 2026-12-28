@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:gfi:kerio_connect:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Kerio Connect Client"})
+    runzero-match: service["product"] contains "GFI:Kerio Connect"
     max-request: 1
     product: kerio_connect
     shodan-query: http.title:"Kerio Connect Client"

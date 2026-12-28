@@ -7,7 +7,7 @@ info:
   classification:
     cpe: cpe:2.3:a:supremainc:biostar_2:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Biostar"})
+    runzero-match: service["product"] contains "Suprema:BioStar 2"
     verified: true
     max-request: 1
     vendor: supremainc

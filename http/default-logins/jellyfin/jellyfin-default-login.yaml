@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:jellyfin:jellyfin:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Jellyfin"})
+    runzero-match: service["product"] contains "Jellyfin:Media Server"
     fofa-query: title="Jellyfin"
     product: jellyfin
     vendor: jellyfin

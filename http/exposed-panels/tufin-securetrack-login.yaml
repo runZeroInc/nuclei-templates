@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:tufin:securetrack:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)securetrack - tufin technologies"})
+    runzero-match: service["product"] contains "Tufin:SecureTrack"
     fofa-query: title="securetrack - tufin technologies"
     google-query:
       - intitle:"SecureTrack - Tufin Technologies"

@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:jedox:jedox:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)jedox web - login"}) || any(each(service["html.titles"]), {# matches "(?i)jedox web login"})
+    runzero-match: service["product"] contains "Jedox:Jedox"
     fofa-query:
       - title="jedox web login"
       - title="jedox web - login"

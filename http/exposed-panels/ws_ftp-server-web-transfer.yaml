@@ -8,7 +8,7 @@ info:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ws_ftp server web transfer"}) || any(each(service["html.titles"]), {# matches "(?i)ad hoc transfer"})
+    runzero-match: service["product"] contains "Progress:WS_FTP Server"
     censys-query:
       - services.http.request.uri="*/ThinClient/WTM/public/index.html"
       - services.http.request.uri="*/thinclient/wtm/public/index.html"

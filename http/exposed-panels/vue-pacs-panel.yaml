@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:philips:vue_pacs:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)vue pacs"})
+    runzero-match: service["product"] contains "Philips:Vue PACS"
     fofa-query: title="vue pacs"
     google-query: intitle:"vue pacs"
     max-request: 1

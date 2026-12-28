@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:cisco:identity_services_engine:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)identity services engine"})
+    runzero-match: service["product"] contains "Cisco:Identity Services Engine"
     fofa-query: title="identity services engine"
     google-query: intitle:"identity services engine"
     max-request: 2

@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/dushixiang/next-terminal
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Next Terminal"})
+    runzero-match: service["product"] contains "Next Terminal:Next Terminal"
     fofa-query: title="Next Terminal"
     max-request: 1
     verified: true

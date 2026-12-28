@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:graphite_project:graphite:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Graphite Browser"})
+    runzero-match: service["product"] contains "Graphite:Graphite"
     max-request: 1
     product: graphite
     shodan-query: http.title:"Graphite Browser"

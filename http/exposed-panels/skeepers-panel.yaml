@@ -9,7 +9,7 @@ info:
   reference:
     - https://skeepers.io
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Skeepers"})
+    runzero-match: service["product"] contains "Skeepers:Skeepers"
     verified: true
     max-request: 2
     shodan-query: http.title:"Skeepers"

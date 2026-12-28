@@ -7,7 +7,7 @@ info:
   reference:
     - https://world.optimizely.com/blogs/Eric-Pettersson/Dates/2016/4/hide-resizer-debug-ashx-from-your-website/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ImageResizer"})
+    runzero-match: service["product"] contains "Imazen:ImageResizer"
     fofa-query: title="ImageResizer"
     max-request: 2
     verified: true

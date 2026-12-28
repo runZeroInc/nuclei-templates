@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:a:misp:misp:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: service["favicon.ico.image.mmh3"] == "-137577333" || any(each(service["html.titles"]), {# matches "(?i)users - misp"}) || any(each(service["html.titles"]), {# matches "(?i)errors - misp"})
+    runzero-match: service["favicon.ico.image.mmh3"] == "-137577333" || service["product"] contains "CIRCL:MISP"
     fofa-query:
       - title="users - misp"
       - title="errors - misp"

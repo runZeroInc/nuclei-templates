@@ -14,7 +14,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:steve-community:steve:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SteVe - Steckdosenverwaltung"})
+    runzero-match: service["product"] contains "SteVe:SteVe"
     google-query: intitle:"SteVe - Steckdosenverwaltung"
     max-request: 2
     product: steve

@@ -11,7 +11,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^RockMongo"})
+    runzero-match: service["product"] contains "RockMongo:RockMongo"
     max-request: 1
   tags: default-login,rockmongo,vuln
 http:

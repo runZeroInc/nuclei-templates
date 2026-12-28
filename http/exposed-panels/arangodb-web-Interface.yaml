@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:arangodb:arangodb:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)arangodb web interface"})
+    runzero-match: service["product"] contains "ArangoDB:ArangoDB"
     fofa-query: title="arangodb web interface"
     google-query: intitle:"arangodb web interface"
     max-request: 1

@@ -18,7 +18,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "GEE Server"})
+    runzero-match: service["product"] contains "Google:Earth Enterprise"
     max-request: 1
     shodan-query: title:"GEE Server"
   tags: default-login,google-earth,vuln

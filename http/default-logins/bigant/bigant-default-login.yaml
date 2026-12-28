@@ -10,7 +10,7 @@ info:
   classification:
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "BigAnt"})
+    runzero-match: service["product"] contains "BigAntSoft:BigAnt Server"
     fofa-query: title="BigAnt"
     max-request: 2
     shodan-query: title:"BigAnt"

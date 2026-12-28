@@ -12,7 +12,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Trassir Webview"})
+    runzero-match: service["product"] contains "Trassir:WebView"
     max-request: 1
     shodan-query: title:"Trassir Webview"
     verified: true

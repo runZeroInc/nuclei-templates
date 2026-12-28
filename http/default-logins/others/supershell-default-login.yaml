@@ -9,7 +9,7 @@ info:
     - https://github.com/tdragon6/Supershell
     - https://www.ctfiot.com/129689.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)supershell"})
+    runzero-match: service["product"] contains "Supershell:Supershell"
     fofa-query: title="supershell"
     max-request: 1
     verified: true

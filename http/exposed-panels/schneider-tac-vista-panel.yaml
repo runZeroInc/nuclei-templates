@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.se.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "TAC Vista Webstation"})
+    runzero-match: service["product"] contains "Schneider Electric:TAC Vista"
     max-request: 2
     product: tac-vista
     shodan-query: 'http.title:"TAC Vista"'

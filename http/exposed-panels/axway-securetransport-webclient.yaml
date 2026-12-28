@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:axway:securetransport:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)st web client"}) || any(each(service["html.titles"]), {# matches "(?i)securetransport"})
+    runzero-match: service["product"] contains "Axway:SecureTransport"
     fofa-query:
       - title="securetransport" || http.favicon.hash:1330269434
       - title="st web client"

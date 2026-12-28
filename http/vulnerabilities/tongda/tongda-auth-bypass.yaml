@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:tongda2000:office_anywhere:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)通达OA"})
+    runzero-match: service["product"] contains "Tongda:Tongda OA"
     verified: true
     max-request: 200
     vendor: tongda2000

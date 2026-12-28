@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:vmware:vcenter_converter_standalone:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)vmware vcenter converter standalone"})
+    runzero-match: service["product"] contains "VMware:vCenter Converter"
     fofa-query: title="vmware vcenter converter standalone"
     google-query: intitle:"vmware vcenter converter standalone"
     max-request: 1

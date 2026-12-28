@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:softether:vpn:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "SoftEther VPN Server"})
+    runzero-match: service["product"] contains "SoftEther:SoftEther VPN"
     max-request: 1
     product: vpn
     shodan-query: title:"SoftEther VPN Server"

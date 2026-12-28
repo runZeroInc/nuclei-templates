@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:jupyter:jupyterhub:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "JupyterHub"})
+    runzero-match: service["product"] contains "Jupyter:JupyterHub"
     max-request: 2
     product: jupyterhub
     shodan-query: http.title:"JupyterHub"

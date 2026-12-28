@@ -6,7 +6,7 @@ info:
   classification:
     cpe: cpe:2.3:a:tautulli:tautulli:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)tautulli - home"}) || any(each(service["html.titles"]), {# matches "(?i)tautulli"})
+    runzero-match: service["product"] contains "Tautulli:Tautulli"
     fofa-query:
       - title="tautulli - home"
       - title="tautulli"

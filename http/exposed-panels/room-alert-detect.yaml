@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:h:avtech:room_alert_3e:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Room Alert"})
+    runzero-match: service["product"] contains "AVTECH:Room Alert"
     max-request: 2
     product: room_alert_3e
     shodan-query: title:"Room Alert"

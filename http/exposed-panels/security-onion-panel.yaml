@@ -11,7 +11,7 @@ info:
   classification:
     cpe: cpe:2.3:a:securityonionsolutions:security_onion:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)security onion"})
+    runzero-match: service["product"] contains "Security Onion Solutions:Security Onion"
     fofa-query: title="security onion"
     google-query: intitle:"security onion"
     max-request: 2

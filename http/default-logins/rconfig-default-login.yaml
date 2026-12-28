@@ -10,7 +10,7 @@ info:
   classification:
     cpe: cpe:2.3:a:rconfig:rconfig:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "rConfig"})
+    runzero-match: service["product"] contains "rConfig:rConfig"
     max-request: 2
     product: rconfig
     shodan-query: http.title:"rConfig"

@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:qmail_project:qmail:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)qmailadmin"})
+    runzero-match: service["product"] contains "Inter7:QmailAdmin"
     fofa-query: title="qmailadmin"
     google-query: intitle:"qmailadmin"
     max-request: 5

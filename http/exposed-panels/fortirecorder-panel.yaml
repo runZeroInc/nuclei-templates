@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiRecorder.pdf
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)FortiRecorder"})
+    runzero-match: service["product"] contains "Fortinet:FortiRecorder"
     max-request: 1
     verified: true
     shodan-query: title:FortiRecorder

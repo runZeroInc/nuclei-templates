@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.ibm.com/products/webmethods-hybrid-integration
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^IBM webMethods Integration"})
+    runzero-match: service["product"] contains "IBM:webMethods Integration"
     max-request: 1
     shodan-query: http.html:"IBM webMethods Integration"
     verified: true

@@ -7,7 +7,7 @@ info:
   classification:
     cwe-id: CWE-200
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Oracle Opera"})
+    runzero-match: service["product"] contains "Oracle:OPERA"
     verified: true
     max-request: 2
     shodan-query: title:"Oracle Opera" && html:"/OperaLogin/Welcome.do"

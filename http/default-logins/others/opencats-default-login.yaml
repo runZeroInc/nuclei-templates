@@ -10,7 +10,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:opencats:opencats:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)opencats"})
+    runzero-match: service["product"] contains "OpenCATS:OpenCATS"
     max-request: 4
     product: opencats
     shodan-query: title:"opencats"

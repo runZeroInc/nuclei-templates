@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:eclipse:business_intelligence_and_reporting_tools:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Eclipse BIRT Home"})
+    runzero-match: service["product"] contains "Eclipse:BIRT"
     google-query: intitle:"Eclipse BIRT Home"
     max-request: 2
     product: business_intelligence_and_reporting_tools

@@ -13,7 +13,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^Dinky$"})
+    runzero-match: service["product"] contains "DataLinkDC:Dinky"
     fofa-query: title="Dinky"
     product: dinky
     shodan-query: http.title:"Dinky"

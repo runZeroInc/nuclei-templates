@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:xnat:xnat:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)xnat"})
+    runzero-match: service["product"] contains "XNAT:XNAT"
     max-request: 1
     product: xnat
     shodan-query: title:"xnat"

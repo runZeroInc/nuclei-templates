@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:fortinet:fortimail:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)fortimail"})
+    runzero-match: service["product"] contains "Fortinet:FortiMail"
     fofa-query:
       - Fortimail && port=443
       - fortimail && port=443

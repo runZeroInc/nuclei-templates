@@ -9,7 +9,7 @@ info:
   classification:
     cwe-id: CWE-798
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Integrated (?:Dell )?Remote Access Controller"})
+    runzero-match: service["product"] contains "Dell:iDRAC"
     max-request: 2
   tags: default-login,dell,idrac,vuln
 http:

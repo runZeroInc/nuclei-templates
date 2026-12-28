@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:directadmin:directadmin:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)directadmin login"})
+    runzero-match: service["product"] contains "DirectAdmin:DirectAdmin"
     fofa-query: title="directadmin login"
     google-query: intitle:"directadmin login"
     max-request: 1

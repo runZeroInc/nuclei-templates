@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:apache:cloudstack:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Apache CloudStack"})
+    runzero-match: service["product"] contains "Apache:CloudStack"
     max-request: 1
     product: cloudstack
     shodan-query: http.title:"Apache CloudStack"

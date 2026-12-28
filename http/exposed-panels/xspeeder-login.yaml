@@ -8,7 +8,7 @@ info:
   reference:
     - https://www.xspeeder.com/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)神行者路由"})
+    runzero-match: service["product"] contains "XSpeeder:XSpeeder"
     fofa-query: title="神行者路由"
     max-request: 1
     product: xspeeder_router

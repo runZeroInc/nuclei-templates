@@ -9,7 +9,7 @@ info:
   reference:
     - https://www.turnkeylinux.org/lamp
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)TurnKey LAMP"})
+    runzero-match: service["product"] contains "TurnKey Linux:TurnKey LAMP"
     verified: true
     max-request: 1
     shodan-query: title:"TurnKey LAMP"

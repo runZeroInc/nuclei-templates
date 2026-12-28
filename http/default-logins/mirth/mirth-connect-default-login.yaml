@@ -13,7 +13,7 @@ info:
     cvss-score: 9.8
     cwe-id: CWE-798
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Mirth Connect"})
+    runzero-match: service["product"] contains "NXGN Management:Mirth Connect Administrator"
     fofa-query: 'title="Mirth Connect"'
     max-request: 2
     product: mirth-connect

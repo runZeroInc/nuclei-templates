@@ -11,7 +11,7 @@ info:
     cvss-score: 8.3
     cwe-id: CWE-522
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "RabbitMQ Management"})
+    runzero-match: service["product"] contains "RabbitMQ:Management Server"
     max-request: 1
   tags: default-login,rabbitmq,vuln
 http:

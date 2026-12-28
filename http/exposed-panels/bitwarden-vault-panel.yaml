@@ -8,7 +8,7 @@ info:
   classification:
     cpe: cpe:2.3:a:bitwarden:bitwarden:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)bitwarden web vault"})
+    runzero-match: service["product"] contains "Bitwarden:Bitwarden"
     fofa-query: title="bitwarden web vault"
     google-query: intitle:"bitwarden web vault"
     max-request: 1

@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:o:versa-networks:versa_operating_system:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "Flex VNF Web-UI"})
+    runzero-match: service["product"] contains "Versa Networks:FlexVNF"
     max-request: 4
     product: versa_operating_system
     shodan-query: title:"Flex VNF Web-UI"

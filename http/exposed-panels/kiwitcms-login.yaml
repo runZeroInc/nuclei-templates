@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:kiwitcms:kiwi_tcms:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)kiwi tcms - login"})
+    runzero-match: service["product"] contains "Kiwi TCMS:Kiwi TCMS"
     fofa-query: title="kiwi tcms - login" http.favicon.hash:-1909533337
     google-query: intitle:"kiwi tcms - login" http.favicon.hash:-1909533337
     max-request: 1

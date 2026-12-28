@@ -12,7 +12,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)glpi"}) || service["favicon.ico.image.mmh3"] == "-1474875778"
+    runzero-match: service["product"] contains "GLPI Project:GLPI" || service["favicon.ico.image.mmh3"] == "-1474875778"
     fofa-query:
       - title="glpi"
       - icon_hash="-1474875778"

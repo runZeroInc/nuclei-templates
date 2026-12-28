@@ -9,7 +9,7 @@ info:
   reference:
     - http://www.inovultus.com/index.html
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)PAHTool"})
+    runzero-match: service["product"] contains "PAHTool:PAHTool"
     verified: true
     max-request: 1
     shodan-query: http.title:"PAHTool"

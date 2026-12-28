@@ -10,7 +10,7 @@ info:
     - https://airbyte.com/
     - https://docs.airbyte.com/api-documentation
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)Airbyte"})
+    runzero-match: service["product"] contains "Airbyte:Airbyte"
     fofa-query: title="Airbyte"
     max-request: 2
     product: airbyte

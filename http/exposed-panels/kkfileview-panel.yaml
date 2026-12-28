@@ -9,7 +9,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:keking:kkfileview:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)kkFileView"})
+    runzero-match: service["product"] contains "kkFileView:kkFileView"
     max-request: 1
     product: kkfileview
     shodan-query: http.title:"kkFileView"

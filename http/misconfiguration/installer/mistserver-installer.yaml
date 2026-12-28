@@ -13,7 +13,7 @@ info:
     An attacker can create an admin account on unconfigured MistServer instances,
     gaining full control over the streaming server configuration and content.
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)MistServer"})
+    runzero-match: service["product"] contains "DDVTech:MistServer"
     verified: true
     max-request: 1
     shodan-query: http.title:"MistServer"

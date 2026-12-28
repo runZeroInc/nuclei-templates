@@ -10,7 +10,7 @@ info:
     - https://github.com/thingsboard/thingsboard
     - https://thingsboard.io/
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)ThingsBoard"})
+    runzero-match: service["product"] contains "ThingsBoard:ThingsBoard"
     verified: true
     max-request: 1
     shodan-query: http.title:"ThingsBoard"

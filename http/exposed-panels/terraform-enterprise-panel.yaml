@@ -11,7 +11,7 @@ info:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:hashicorp:terraform:*:*:*:*:-:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)terraform enterprise"})
+    runzero-match: service["product"] contains "HashiCorp:Terraform Enterprise"
     fofa-query: title="terraform enterprise"
     google-query:
       - intitle:"Terraform Enterprise"
