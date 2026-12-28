@@ -1,5 +1,4 @@
 id: loaded-phish
-
 info:
   name: Loaded phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://loaded.com
   metadata:
     max-request: 1
-  tags: phishing,loaded,osint,discovery
+  tags: discovery,loaded,osint,phishing
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - "Enjoy instant delivery, exclusive discounts, and the same unbeatable prices on PC, Xbox, PlayStation & Nintendo."
-
-      - type: status
-        status:
+          - Enjoy instant delivery, exclusive discounts, and the same unbeatable prices on PC, Xbox, PlayStation & Nintendo.
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 490a0046304402201c738e0b64b6ae8f3890d7f77624db9baa9d853fb4680df1ae2b56e8bcdac47302200aace940edd5398bdc4f097f0b120a50acf317b75233b98edcbd5eed2fde38e7:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"cdkeys.com")'
           - '!contains(host,"loaded.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

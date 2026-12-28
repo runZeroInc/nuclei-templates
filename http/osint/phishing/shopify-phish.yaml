@@ -1,5 +1,4 @@
 id: shopify-phish
-
 info:
   name: Shopify phishing Detection
   author: rxerium
@@ -10,29 +9,27 @@ info:
     - https://shopify.com
   metadata:
     max-request: 1
-  tags: phishing,shopify,ecommerce,osint,discovery
+  tags: discovery,ecommerce,osint,phishing,shopify
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
-      - type: word
+      - condition: or
+        type: word
         words:
-          - "Try Shopify free and start a business or grow an existing one. Get more than ecommerce software with tools to manage every part of your business."
-          - 'Start your free trial'
-        condition: or
-
-      - type: status
-        status:
+          - Try Shopify free and start a business or grow an existing one. Get more than ecommerce software with tools to manage every part of your business.
+          - Start your free trial
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4b0a00483046022100e0bd99aa3c1d03093940d1d47cad0cfdcf6edef543f18607c07671d114c6899e022100c1ee803de0b4a91771dfb67be6859e5914e4f7f7af8e6f30b704ff9dd60b43e0:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"shopify.com")'
           - '!contains(host,"myshopify.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

@@ -1,5 +1,4 @@
 id: protonvpn-phish
-
 info:
   name: ProtonVPN phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://protonvpn.com
   metadata:
     max-request: 1
-  tags: phishing,protonvpn,vpn,osint,discovery
+  tags: discovery,osint,phishing,protonvpn,vpn
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
-          - '<title>The best VPN for speed and security'
-
-      - type: status
-        status:
+          - <title>The best VPN for speed and security
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 490a0046304402207f89d3755515bdb93549fb1e491c356baa55b0d6448037c393ce6b2fae8d8d8802200238dc249a343e0026adf41110db08db46a324789fb90c2b65c2406b22e8da53:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"protonvpn.com")'
           - '!contains(host,"proton.me")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

@@ -1,5 +1,4 @@
 id: webex-phish
-
 info:
   name: Webex phishing Detection
   author: rxerium
@@ -10,27 +9,25 @@ info:
     - https://webex.com
   metadata:
     max-request: 1
-  tags: phishing,webex,cisco,video,osint,discovery
+  tags: cisco,discovery,osint,phishing,video,webex
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    host-redirects: true
-    max-redirects: 2
-
-    matchers-condition: and
+  - host-redirects: true
     matchers:
       - type: word
         words:
           - '<title>Webex: Video Conferencing, Online Meetings, Screen Share | Cisco Webex'
-
-      - type: status
-        status:
+      - status:
           - 200
+        type: status
+      - condition: and
+        # digest: 4a0a0047304502207d3c7ac6241e018e8e10796742c3013aae26b001384f2295aa3b95ee85c192e8022100e9dd2975590dc0998cab91767c6ca49ca9c4fd74e951607fa1e6de0fdcfff4d7:922c64590222798bb761d5b6d8e72950
 
-      - type: dsl
         dsl:
           - '!contains(host,"webex.com")'
           - '!contains(host,"cisco.com")'
-
+        type: dsl
+    matchers-condition: and
+    max-redirects: 2
+    method: GET
+    path:
+      - '{{BaseURL}}'

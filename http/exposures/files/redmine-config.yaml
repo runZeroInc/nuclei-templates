@@ -27,7 +27,7 @@ http:
           - user_name
           - password
           - Redmine
-      - condition: and
+      - condition: or
         negative: true
         part: header
         type: word
@@ -36,6 +36,8 @@ http:
           - text/html
       - status:
           - 200
+        # digest: 4b0a00483046022100c4b023f160b231a53c5b0d453ac6e033138d614e40be7ff2fa1186d378fe615c022100d211926913b7541a510aa86c412d1c5fe95645b83b8b8eba711d75c9f3d7c519:922c64590222798bb761d5b6d8e72950
+
         type: status
     matchers-condition: and
     method: GET

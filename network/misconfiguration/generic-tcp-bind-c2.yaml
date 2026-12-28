@@ -9,38 +9,41 @@ info:
     - https://www.sans.org/blog/pen-test-poster-white-board-post-exploitation-without-a-meterpreter/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
-    cvss-score: 10.0
+    cvss-score: 10
   metadata:
     max-request: 2
     verified: true
   tags: c2,detect,misconfig,network,shell
 tcp:
-  - inputs:
-      - data: "69640a"
-        type: hex
+  - extractors:
+      - regex:
+          - uid=[0-9]+\([^)]+\)\s+gid=[0-9]+\([^)]+\)
+        type: regex
     host:
-      - "{{Hostname}}"
-    read-size: 2048
-    matchers:
-      - type: regex
-        regex:
-          - "uid=[0-9]+.*gid=[0-9]+"
-    extractors:
-      - type: regex
-        regex:
-          - "uid=[0-9]+\\([^)]+\\)\\s+gid=[0-9]+\\([^)]+\\)"
-  - inputs:
-      - data: "77686f616d690d0a"
+      - '{{Hostname}}'
+    inputs:
+      - data: 69640a
         type: hex
-    host:
-      - "{{Hostname}}"
-    read-size: 2048
     matchers:
-      - type: word
-        words:
-          - "nt authority"
-          - "administrator"
+      - regex:
+          - uid=[0-9]+.*gid=[0-9]+
+        type: regex
+    port: 1524,1337,4444,4445,5555,6666,31337
+    read-size: 2048
+  - host:
+      - '{{Hostname}}'
+    inputs:
+      - data: 77686f616d690d0a
+        type: hex
+    matchers:
+      - case-insensitive: true
+        # digest: 4b0a00483046022100d9ea1101822578ccbcb7bdd724c2c15c1dc8928cf362b81ac93a9a310cab1302022100a1b0c6337137c8cca78533fb6ff167ddc0ca5f6cba9696ed96b5395ba464b32f:922c64590222798bb761d5b6d8e72950
+
         condition: or
-        case-insensitive: true
-        # digest: 4b0a00483046022100e3c007c169657e7efe262a17f2fcdcaa308e123d6d405afb676c205f70809c82022100b507e934eb39ed4754e27f6e180ebef22854b5c3e0a205795d009430e2351d5d:922c64590222798bb761d5b6d8e72950
+        type: word
+        words:
+          - nt authority
+          - administrator
+    port: 1524,1337,4444,4445,5555,6666,31337
+    read-size: 2048
 stop-at-first-match: true
