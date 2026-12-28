@@ -8,7 +8,7 @@ info:
   reference:
     - https://github.com/nezhahq/nezha
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches "/dashboard/logo\\.svg"})
+    runzero-match: service["product"] matches "Nezha:Monitoring"
     fofa-query: body="/dashboard/logo.svg"
     google-query: 'intitle:"Nezha Monitoring" "/dashboard/logo.svg"'
     max-request: 1
